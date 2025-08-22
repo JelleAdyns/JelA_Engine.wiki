@@ -138,27 +138,27 @@ You can find the documentation below. In case of experiencing any issues or want
 - 9.0 [Audio](#audio)
 	- 9.1 [Audio Locator](#audio-locator)
 		- [class jela::AudioLocator](#audiolocator)
-			- [static jela::AudioService& GetAudioService()](#getaudioservice)
-			- [static void RegisterAudioService(std::unique_ptr\<jela::AudioService\>&& audioService)](#registeraudioservice)
+			- [static jela::AudioService& jela::AudioLocator::GetAudioService()](#getaudioservice)
+			- [static void jela::AudioLocator::RegisterAudioService(std::unique_ptr\<jela::AudioService\>&& audioService)](#registeraudioservice)
 
 	- 9.2 [Audio Services](#audio-services)
 		- [jela::SoundID](#soundid)
 		- [class jela::AudioService](#audioservice)
 		- [class jela::Audio](#audio-service)
-			- [virtual void AddSound(const tstring& filename, jela::SoundID id) override](#addsound)
-			- [virtual void RemoveSound(jela::SoundID id) override](#removesound)
-			- [virtual void PlaySoundClip(jela::SoundID id, bool repeat) const override](#playsoundclip)
-			- [virtual uint8_t GetMasterVolume() const override](#getmastervolume)
-			- [virtual void SetMasterVolume(uint8_t newVolume) override](#setmastervolume)
-			- [virtual void IncrementMasterVolume() override](#incrementmastervolume)
-			- [virtual void DecrementMasterVolume() override](#decrementmastervolume)
-			- [virtual void ToggleMute() override](#togglemute)
-			- [virtual void PauseSound(jela::SoundID id) const override](#pausesound)
-			- [virtual void PauseAllSounds() const override](#pauseallsounds)
-			- [virtual void ResumeSound(jela::SoundID id) const override](#resumesound)
-			- [virtual void ResumeAllSounds() const override](#resumeallsounds)
-			- [virtual void StopSound(jela::SoundID id) const override](#stopsound)
-			- [virtual void StopAllSounds() const override](#stopallsounds)
+			- [virtual void jela::Audio::AddSound(const tstring& filename, jela::SoundID id) override](#addsound)
+			- [virtual void jela::Audio::RemoveSound(jela::SoundID id) override](#removesound)
+			- [virtual void jela::Audio::PlaySoundClip(jela::SoundID id, bool repeat) const override](#playsoundclip)
+			- [virtual uint8_t jela::Audio::GetMasterVolume() const override](#getmastervolume)
+			- [virtual void jela::Audio::SetMasterVolume(uint8_t newVolume) override](#setmastervolume)
+			- [virtual void jela::Audio::IncrementMasterVolume() override](#incrementmastervolume)
+			- [virtual void jela::Audio::DecrementMasterVolume() override](#decrementmastervolume)
+			- [virtual void jela::Audio::ToggleMute() override](#togglemute)
+			- [virtual void jela::Audio::PauseSound(jela::SoundID id) const override](#pausesound)
+			- [virtual void jela::Audio::PauseAllSounds() const override](#pauseallsounds)
+			- [virtual void jela::Audio::ResumeSound(jela::SoundID id) const override](#resumesound)
+			- [virtual void jela::Audio::ResumeAllSounds() const override](#resumeallsounds)
+			- [virtual void jela::Audio::StopSound(jela::SoundID id) const override](#stopsound)
+			- [virtual void jela::Audio::StopAllSounds() const override](#stopallsounds)
  		- [class jela::LogAudio](#logaudio-service)
 		- [class jela::NullAudio](#nullaudio-service)
 
@@ -1590,14 +1590,13 @@ void Game::Draw()
 - ### 🌟 class jela::AudioLocator<a id='audiolocator'></a>
 	Use the Audio Locator to register an [Audio Service](#audio-services) to you're liking and to access the registered Audio Service.
 	
-	Members:	
-	- ### 🌟 static jela::AudioService& GetAudioService()<a id='getaudioservice'></a>
+	- ### 🌟 static jela::AudioService& jela::AudioLocator::GetAudioService()<a id='getaudioservice'></a>
 	Returns a reference to the current registered Audio Service. Use this as the access point to the registered Audio Service.
 	```C++
 	// For example:
 	jela::AudioLocator::GetAudioService().PlaySoundClip(0, false);
 	```
-	- ### 🌟 static void RegisterAudioService(std::unique_ptr\<jela::AudioService\>&& audioService)<a id='registeraudioservice'></a>
+	- ### 🌟 static void jela::AudioLocator::RegisterAudioService(std::unique_ptr\<jela::AudioService\>&& audioService)<a id='registeraudioservice'></a>
 	Registers the specified AudioService by taking ownership of the object.
 	```C++
 	// For example:
@@ -1658,35 +1657,34 @@ virtual void jela::AudioService::StopAllSounds() const = 0;
 	jela::AudioLocator::RegisterAudioService(std::make_unique<jela::Audio>());
 	```
 	#### This Service supports .wav and .mp3 file.
-	
-	Members::
-	- ### 🌟 virtual void AddSound(const tstring& filename, jela::SoundID id) override<a id='addsound'></a>
+
+	- ### 🌟 virtual void jela::Audio::AddSound(const tstring& filename, jela::SoundID id) override<a id='addsound'></a>
 	Adds and loads an audio file to the Audio Service. Specify a sound ID that will be referenced to the audio clip.
-	- ### 🌟 virtual void RemoveSound(jela::SoundID id) override<a id='removesound'></a>
+	- ### 🌟 virtual void jela::Audio::RemoveSound(jela::SoundID id) override<a id='removesound'></a>
 	Removes the audio file, linked to the specified sound ID, from the Audio Service. 
-	- ### 🌟 virtual void PlaySoundClip(jela::SoundID id, bool repeat) const override<a id='playsoundclip'></a>
+	- ### 🌟 virtual void jela::Audio::PlaySoundClip(jela::SoundID id, bool repeat) const override<a id='playsoundclip'></a>
 	Plays the audio file, linked to the specified sound ID. If `repeat` is true, the audio file will restart the file each time the end is reached.
-	- ### 🌟 virtual uint8_t GetMasterVolume() const override<a id='getmastervolume'></a>
+	- ### 🌟 virtual uint8_t jela::Audio::GetMasterVolume() const override<a id='getmastervolume'></a>
 	Returns the global volume percentage ([0, 100]).
-	- ### 🌟 virtual void SetMasterVolume(uint8_t newVolume) override<a id='setmastervolume'></a>
+	- ### 🌟 virtual void jela::Audio::SetMasterVolume(uint8_t newVolume) override<a id='setmastervolume'></a>
 	Sets the global volume percentage ([0, 100]). The volume will be capped to 0 if lower and will be capped to 100 if higher.
-	- ### 🌟 virtual void IncrementMasterVolume() override<a id='incrementmastervolume'></a>
+	- ### 🌟 virtual void jela::Audio::IncrementMasterVolume() override<a id='incrementmastervolume'></a>
 	Increases the global volume by 1 percentage. The volume caps at 100.
-	- ### 🌟 virtual void DecrementMasterVolume() override<a id='decrementmastervolume'></a>
+	- ### 🌟 virtual void jela::Audio::DecrementMasterVolume() override<a id='decrementmastervolume'></a>
 	Decreases the global volume by 1 percentage. The volume caps at 0.
-	- ### 🌟 virtual void ToggleMute() override<a id='togglemutes'></a>
+	- ### 🌟 virtual void jela::Audio::ToggleMute() override<a id='togglemutes'></a>
 	Mutes all sound if not muted. Sets last used volume (unmutes) if muted.
-	- ### 🌟 virtual void PauseSound(jela::SoundID id) const override<a id='pausesound'></a>
+	- ### 🌟 virtual void jela::Audio::PauseSound(jela::SoundID id) const override<a id='pausesound'></a>
 	Pauses the audio file, linked to the specified sound ID, if the sound clip was playing.
-	- ### 🌟 virtual void PauseAllSounds() const override<a id='pauseallsounds'></a>
+	- ### 🌟 virtual void jela::Audio::PauseAllSounds() const override<a id='pauseallsounds'></a>
 	Pauses all all audio files that were added to the Audio Service, if the sound clip was playing.
-	- ### 🌟 virtual void ResumeSound(jela::SoundID id) const override<a id='resumesound'></a>
+	- ### 🌟 virtual void jela::Audio::ResumeSound(jela::SoundID id) const override<a id='resumesound'></a>
 	Resumes the audio file, linked to the specified sound ID, if the sound clip is in a paused state.
-	- ### 🌟 virtual void ResumeAllSounds() const override<a id='resumeallsounds'></a>
+	- ### 🌟 virtual void jela::Audio::ResumeAllSounds() const override<a id='resumeallsounds'></a>
 	Resumes all audio files that were added to the Audio Service when the sound clips are in a paused state.
-	- ### 🌟 virtual void StopSound(jela::SoundID id) const override<a id='stopsound'></a>
+	- ### 🌟 virtual void jela::Audio::StopSound(jela::SoundID id) const override<a id='stopsound'></a>
 	Stops the audio file, linked to the specified sound ID, if the sound clip was playing. Using `PlaySoundClip()` after `StopSound()` will start the clip from the beginning.
-	- ### 🌟 virtual void StopAllSounds() const override<a id='stopallsounds'></a>
+	- ### 🌟 virtual void jela::Audio::StopAllSounds() const override<a id='stopallsounds'></a>
 	Stops all audio files that were added to the Audio Service, if the sound clip was playing. Using `PlaySoundClip()` after `StopAllSounds()` will start the clip from the beginning.
 - ### 🌟 class jela::LogAudio<a id='logaudio-service'></a>
 `jela::LogAudio` is a decorator that is supposed to be wrapped around the Audio Service you're using. It prints additional info whenever a function gets called. This can be handy for debugging purposes.
