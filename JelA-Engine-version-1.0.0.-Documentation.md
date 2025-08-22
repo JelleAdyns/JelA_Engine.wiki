@@ -92,33 +92,33 @@ You can find the documentation below. In case of experiencing any issues or want
 - 7.0 [Rendering](#rendering)
 	- 7.1 [Colors](#colors) 
 		- [COLORREF & RGB()](#colorref)
-		- [void SetColor(COLORREF newColor, float opacity = 1.f)](#setcolor)
-		- [void SetBackGroundColor(COLORREF newColor)](#setbackgroundcolor)
+		- [void jela::Engine::SetColor(COLORREF newColor, float opacity = 1.f)](#setcolor)
+		- [void jela::Engine::SetBackGroundColor(COLORREF newColor)](#setbackgroundcolor)
 
 	- 7.2 [Drawing](#drawing)
-		- [void DrawLine(const jela::Point2f& firstPoint, const jela::Point2f& secondPoint, float lineThickness = 1.f) const](#drawline)
-		- [void DrawVector(const jela::Point2f& origin, const jela::Vector2f& vector, float headLineLength = 30.f, float lineThickness = 1.f) const](#drawvector)
-		- [void DrawRectangle(const jela::Rectf& rect, float lineThickness = 1.f) const](#drawrectangle)
-		- [void FillRectangle(const jela::Rectf& rect) const](#fillrectangle)
-		- [void DrawRoundedRect(const jela::Rectf& rect, float radiusX, float radiusY, float lineThickness = 1.f) const](#drawroundedrect)
-		- [void FillRoundedRect(const jela::Rectf& rect, float radiusX, float radiusY) const](#fillroundedrect)
-		- [void DrawString(const tstring& textToDisplay, const jela::Rectf& destRect, bool showRect = false) const](#drawstring)
-		- [void DrawTexture(const jela::Texture* const texture, const jela::Rectf& destRect, const jela::Rectf& srcRect = {}, float opacity = 1.f) const](#drawtexture)
-		- [void DrawPolygon(const jela::Polygon& polygon, float lineThickness = 1.f)](#drawpolygon)
-		- [void FillPolygon(const jela::Polygon& polygon)](#fillpolygon)
-		- [void DrawArc(const jela::Arc& arc, float lineThickness = 1.f)](#drawarc)
-		- [void FillArc(const jela::Arc& arc)](#fillarc)
-		- [void DrawEllipse(const jela::Ellipsef& ellipse, float lineThickness = 1.f) const](#drawellipse)
-		- [void FillEllipse(const jela::Ellipsef& ellipse) const](#fillellipse)
-		- [void DrawCircle(const jela::Circlef& circle, float lineThickness = 1.f) const](#drawcircle)
-		- [void FillCircle(const jela::Circlef& circle) const](#fillcircle)
+		- [void jela::Engine::DrawLine(const jela::Point2f& firstPoint, const jela::Point2f& secondPoint, float lineThickness = 1.f) const](#drawline)
+		- [void jela::Engine::DrawVector(const jela::Point2f& origin, const jela::Vector2f& vector, float headLineLength = 30.f, float lineThickness = 1.f) const](#drawvector)
+		- [void jela::Engine::DrawRectangle(const jela::Rectf& rect, float lineThickness = 1.f) const](#drawrectangle)
+		- [void jela::Engine::FillRectangle(const jela::Rectf& rect) const](#fillrectangle)
+		- [void jela::Engine::DrawRoundedRect(const jela::Rectf& rect, float radiusX, float radiusY, float lineThickness = 1.f) const](#drawroundedrect)
+		- [void jela::Engine::FillRoundedRect(const jela::Rectf& rect, float radiusX, float radiusY) const](#fillroundedrect)
+		- [void jela::Engine::DrawString(const tstring& textToDisplay, const jela::Rectf& destRect, bool showRect = false) const](#drawstring)
+		- [void jela::Engine::DrawTexture(const jela::Texture* const texture, const jela::Rectf& destRect, const jela::Rectf& srcRect = {}, float opacity = 1.f) const](#drawtexture)
+		- [void jela::Engine::DrawPolygon(const jela::Polygon& polygon, float lineThickness = 1.f)](#drawpolygon)
+		- [void jela::Engine::FillPolygon(const jela::Polygon& polygon)](#fillpolygon)
+		- [void jela::Engine::DrawArc(const jela::Arc& arc, float lineThickness = 1.f)](#drawarc)
+		- [void jela::Engine::FillArc(const jela::Arc& arc)](#fillarc)
+		- [void jela::Engine::DrawEllipse(const jela::Ellipsef& ellipse, float lineThickness = 1.f) const](#drawellipse)
+		- [void jela::Engine::FillEllipse(const jela::Ellipsef& ellipse) const](#fillellipse)
+		- [void jela::Engine::DrawCircle(const jela::Circlef& circle, float lineThickness = 1.f) const](#drawcircle)
+		- [void jela::Engine::FillCircle(const jela::Circlef& circle) const](#fillcircle)
 
 	- 7.3 [Transformations](#transformations)
-		- [void PushTransform()](#pushtransform)
-		- [void PopTransform()](#poptransform)
-		- [void Translate(const jela::Vector2f& translation)](#translate)
-		- [void Rotate(float angle, const jela::Point2f& pivotPoint)](#rotate)
-		- [void Scale(float xScale, float yScale, const jela::Point2f& PointToScaleFrom)](#scale)
+		- [void jela::Engine::PushTransform()](#pushtransform)
+		- [void jela::Engine::PopTransform()](#poptransform)
+		- [void jela::Engine::Translate(const jela::Vector2f& translation)](#translate)
+		- [void jela::Engine::Rotate(float angle, const jela::Point2f& pivotPoint)](#rotate)
+		- [void jela::Engine::Scale(float xScale, float yScale, const jela::Point2f& PointToScaleFrom)](#scale)
 		- [Usage Example](#transformations-usage-example)
 
 - 8.0 [Resources](#resources)
@@ -1069,9 +1069,6 @@ Represents a circle based on a center point utilising a singular, 360 degrees ra
 	<img width="245" height="142" alt="Screenshot 2025-08-17 153936" src="https://github.com/user-attachments/assets/b9c3693c-8327-4838-9d94-8b1e8ee1ce35" />
 
 ## 7.0 Rendering<a id='rendering'></a>
-> [!NOTE]
-> All functions are accessible through the `ENGINE` object.
-
 ### 7.1 <ins>Colors</ins><a id='colors'></a>
 <a id='colorref'></a>
 - ### 🌟 COLORREF & RGB()
@@ -1088,7 +1085,7 @@ int g = GetGValue(color);
 int b = GetBValue(color);
 ```
 <a id='setcolor'></a>
-- ### 🌟 void SetColor(COLORREF newColor, float opacity = 1.f)
+- ### 🌟 void jela::Engine::SetColor(COLORREF newColor, float opacity = 1.f)
 Sets the color and opacity that the drawable primitives ([Drawing](#drawing)) and strings will use. Opacity ranges from 0 to 1. A value of 0 is completely transparent and 1 is completely opaque.
 
 Use this function right before making a Draw-call.
@@ -1104,7 +1101,7 @@ ENGINE.DrawRectangle(jela::Point2f{}, 60.f, 30.f, lineThickness);
 <img width="97" height="61" alt="Screenshot 2025-07-29 170922" src="https://github.com/user-attachments/assets/e332bf00-a788-4403-a8cd-2b2852c5668b" />
 
 <a id='setbackgroundcolor'></a>
-- ### 🌟 void SetBackGroundColor(COLORREF newColor)
+- ### 🌟 void jela::Engine::SetBackGroundColor(COLORREF newColor)
 Sets the background color to the specified color. This function is allowed to be called from anywhere. In general cases, you will use it in the [`Game::Initialize()`](#initialize) function.
 
 > [!NOTE]
@@ -1119,7 +1116,7 @@ Sets the background color to the specified color. This function is allowed to be
 > - All example drawings  are drawn in a project that uses [MATHEMATICAL_COORDINATESYSTEM](#mathematical-coordinatesystem).
 
 <a id='drawline'></a>
-- ### 🌟 void DrawLine(const jela::Point2f& firstPoint, const jela::Point2f& secondPoint, float lineThickness = 1.f) const
+- ### 🌟 void jela::Engine::DrawLine(const jela::Point2f& firstPoint, const jela::Point2f& secondPoint, float lineThickness = 1.f) const
 ```C++
 // All overloads
 void DrawLine(const jela::Point2f& firstPoint, const jela::Point2f& secondPoint, float lineThickness = 1.f) const;
@@ -1136,7 +1133,7 @@ ENGINE.DrawLine(jela::Point2f{ 20.f,20.f }, jela::Point2f{ 80.f,40.f }, 3.f);
 <img width="127" height="86" alt="Screenshot 2025-07-27 164302" src="https://github.com/user-attachments/assets/909ce954-90b0-4f15-aeda-1278dfc5a844" />
 
 <a id='drawvector'></a>
-- ### 🌟 void DrawVector(const jela::Point2f& origin, const jela::Vector2f& vector, float headLineLength = 30.f, float lineThickness = 1.f) const
+- ### 🌟 void jela::Engine::DrawVector(const jela::Point2f& origin, const jela::Vector2f& vector, float headLineLength = 30.f, float lineThickness = 1.f) const
 ```C++
 // All overloads 
 void DrawVector(const jela::Point2f& origin, const jela::Vector2f& vector, float headLineLength = 30.f, float lineThickness = 1.f) const;
@@ -1155,7 +1152,7 @@ ENGINE.DrawVector({}, jela::Vector2f{ 80.f,20.f }, 20.f, 3.f);
 
 
 <a id='drawrectangle'></a>
-- ### 🌟 void DrawRectangle(const jela::Rectf& rect, float lineThickness = 1.f) const
+- ### 🌟 void jela::Engine::DrawRectangle(const jela::Rectf& rect, float lineThickness = 1.f) const
 ```C++
 // All overloads
 void DrawRectangle(const jela::Rectf& rect, float lineThickness = 1.f) const;
@@ -1177,7 +1174,7 @@ ENGINE.DrawRectangle(jela::Point2f{10.f, 5.f}, 80.f, 20.f, 2.f);
 <img width="129" height="72" alt="Screenshot 2025-07-27 170238" src="https://github.com/user-attachments/assets/9d56ea76-4305-4fbf-90a1-376cd49bbe79" />
 
 <a id='fillrectangle'></a>
-- ### 🌟 void FillRectangle(const jela::Rectf& rect) const
+- ### 🌟 void jela::Engine::FillRectangle(const jela::Rectf& rect) const
 ```C++
 // All overloads
 void FillRectangle(const jela::Rectf& rect) const;
@@ -1200,7 +1197,7 @@ ENGINE.DrawRectangle(jela::Point2f{10.f, 5.f}, 80.f, 20.f);
 
 
 <a id='drawroundedrect'></a>
-- ### 🌟 void DrawRoundedRect(const jela::Rectf& rect, float radiusX, float radiusY, float lineThickness = 1.f) const
+- ### 🌟 void jela::Engine::DrawRoundedRect(const jela::Rectf& rect, float radiusX, float radiusY, float lineThickness = 1.f) const
 ```C++
 // All overloads
 void DrawRoundedRect(const jela::Rectf& rect, float radiusX, float radiusY, float lineThickness = 1.f) const;
@@ -1222,7 +1219,7 @@ ENGINE.DrawRoundedRect(jela::Rectf{ 10.f, 5.f, 80.f, 20.f }, 10.f, 10.f, 2.f);
 <img width="120" height="74" alt="Screenshot 2025-07-27 172502" src="https://github.com/user-attachments/assets/f33aad8f-9620-45d1-a84a-5dd5b97ab6f9" />
 
 <a id='fillroundedrect'></a>
-- ### 🌟 void FillRoundedRect(const jela::Rectf& rect, float radiusX, float radiusY) const
+- ### 🌟 void jela::Engine::FillRoundedRect(const jela::Rectf& rect, float radiusX, float radiusY) const
 ```C++
 // All overloads
 void FillRoundedRect(const jela::Rectf& rect, float radiusX, float radiusY) const;
@@ -1244,7 +1241,7 @@ ENGINE.FillRoundedRect(jela::Rectf{ 10.f, 5.f, 80.f, 20.f }, 10.f, 10.f);
 <img width="131" height="68" alt="Screenshot 2025-07-27 172729" src="https://github.com/user-attachments/assets/7de81fca-d494-439d-acaa-cf179964205b" />
 
 <a id='drawstring'></a>
-- ### 🌟 void DrawString(const tstring& textToDisplay, const jela::Rectf& destRect, bool showRect = false) const
+- ### 🌟 void jela::Engine::DrawString(const tstring& textToDisplay, const jela::Rectf& destRect, bool showRect = false) const
 ```C++
 // Overloads using height
 void DrawString(const tstring& textToDisplay, const jela::Rectf& destRect, bool showRect = false) const;
@@ -1291,7 +1288,7 @@ ENGINE.DrawString(_T("JelA Engine!"), jela::Point2f{10.f, 5.f}, 80.f, true);
 <img width="131" height="75" alt="Screenshot 2025-07-27 181846" src="https://github.com/user-attachments/assets/c41ade7f-b6b5-42a8-9cc0-0861f42138e8" />
 
 <a id='drawtexture'></a>
-- ### 🌟 void DrawTexture(const Texture* const texture, const jela::Rectf& destRect, const jela::Rectf& srcRect = {}, float opacity = 1.f) const
+- ### 🌟 void jela::Engine::DrawTexture(const Texture* const texture, const jela::Rectf& destRect, const jela::Rectf& srcRect = {}, float opacity = 1.f) const
 ```C++
 // All overloads
 void DrawTexture(const Texture* const texture, const jela::Rectf& destRect, const jela::Rectf& srcRect = {}, float opacity = 1.f)const;
@@ -1327,7 +1324,7 @@ ENGINE.DrawTexture(m_Texture.pObject, destination, jela::Rectf{0,0, 10,20}, 0.8f
 <img width="151" height="94" alt="Screenshot 2025-07-27 215040" src="https://github.com/user-attachments/assets/596523af-b09f-44d0-ad72-9d9ec4b6e05c" />
 
 <a id='drawpolygon'></a>
-- ### 🌟 void DrawPolygon(const jela::Polygon& polygon, float lineThickness = 1.f)
+- ### 🌟 void jela::Engine::DrawPolygon(const jela::Polygon& polygon, float lineThickness = 1.f)
 Draws a `jela::Polygon` object to the screen. The standard line thickness is equal to 1.
 To learn all about polygons, view [jela::Polygon](#polygon).
 
@@ -1341,7 +1338,7 @@ ENGINE.DrawPolygon(m_Polygon, 3.f);
 <img width="393" height="247" alt="Screenshot 2025-07-27 220002" src="https://github.com/user-attachments/assets/9dda4c04-40c7-4dd4-90cd-1427a77e5e3b" />
 
 <a id='fillpolygon'></a>
-- ### 🌟 void FillPolygon(const jela::Polygon& polygon)
+- ### 🌟 void jela::Engine::FillPolygon(const jela::Polygon& polygon)
 Draws a filled `jela::Polygon` object to the screen.
 To learn all about polygons, view [jela::Polygon](#polygon).
 
@@ -1355,7 +1352,7 @@ ENGINE.FillPolygon(m_Polygon);
 <img width="387" height="244" alt="Screenshot 2025-07-27 220810" src="https://github.com/user-attachments/assets/520cea5e-7047-4065-be00-83250e8666de" />
 
 <a id='drawarc'></a>
-- ### 🌟 void DrawArc(const jela::Arc& arc, float lineThickness = 1.f)
+- ### 🌟 void jela::Engine::DrawArc(const jela::Arc& arc, float lineThickness = 1.f)
 Draws a `jela::Arc` object to the screen. The standard line thickness is equal to 1.
 To learn all about Arc, view [jela::Arc](#arc).
 
@@ -1384,7 +1381,7 @@ ENGINE.DrawArc(m_Arc, 2.f);
 <img width="150" height="133" alt="Screenshot 2025-07-27 222042" src="https://github.com/user-attachments/assets/8ce0c3f4-9632-46a1-b97f-56f3af975ad9" />
 
 <a id='fillarc'></a>
-- ### 🌟 void FillArc(const jela::Arc& arc);
+- ### 🌟 void jela::Engine::FillArc(const jela::Arc& arc);
 Draws a filled `jela::Arc` object to the screen.
 To learn all about Arc, view [jela::Arc](#arc).
 
@@ -1413,7 +1410,7 @@ ENGINE.FillArc(m_Arc);
 <img width="163" height="122" alt="Screenshot 2025-07-27 222139" src="https://github.com/user-attachments/assets/684ae8e1-43af-4f5f-b1d3-d25ce35c082f" />
 
 <a id='drawellipse'></a>
-- ### 🌟 void DrawEllipse(const jela::Ellipsef& ellipse, float lineThickness = 1.f) const
+- ### 🌟 void jela::Engine::DrawEllipse(const jela::Ellipsef& ellipse, float lineThickness = 1.f) const
 ```C++
 // All overloads
 void DrawEllipse(const jela::Point2f& center, float radiusX, float radiusY, float lineThickness = 1.f) const;
@@ -1429,7 +1426,7 @@ ENGINE.DrawEllipse(jela::Point2f{ 30.f, 30.f }, 10, 15);
 <img width="98" height="76" alt="Screenshot 2025-07-27 223448" src="https://github.com/user-attachments/assets/5bb72c07-dac4-4d26-b0e8-628426264181" />
 
 <a id='fillellipse'></a>
-- ### 🌟 void FillEllipse(const jela::Ellipsef& ellipse) const
+- ### 🌟 void jela::Engine::FillEllipse(const jela::Ellipsef& ellipse) const
 ```C++
 // All overloads
 void FillEllipse(const jela::Point2f& center, float radiusX, float radiusY) const;
@@ -1446,7 +1443,7 @@ ENGINE.FillEllipse(jela::Point2f{ 30.f, 30.f }, 10, 15);
 <img width="100" height="86" alt="Screenshot 2025-07-27 223705" src="https://github.com/user-attachments/assets/b03a5ae1-b52d-44b9-b724-7443e73bca92" />
 
 <a id='drawcircle'></a>
-- ### 🌟 void DrawCircle(const jela::Circlef& circle, float lineThickness = 1.f) const
+- ### 🌟 void jela::Engine::DrawCircle(const jela::Circlef& circle, float lineThickness = 1.f) const
 Draws a circle to the screen. The standard line thickness is equal to 1.
 
 Example:
@@ -1456,7 +1453,7 @@ ENGINE.DrawCircle(jela::Circlef{ 30.f, 30.f, 15 }, 4.f);
 <img width="114" height="79" alt="Screenshot 2025-07-27 223945" src="https://github.com/user-attachments/assets/a981f548-b9ff-44fd-8e58-95fe541b8e9e" />
 
 <a id='fillcircle'></a>
-- ### 🌟 void FillCircle(const jela::Circlef& circle) const
+- ### 🌟 void jela::Engine::FillCircle(const jela::Circlef& circle) const
 Draws a filled circle to the screen.
 
 Example:
@@ -1469,17 +1466,17 @@ ENGINE.FillCircle(jela::Circlef{ 30.f, 30.f, 15 });
 
 ### 7.3 <ins>Transformations</ins><a id='transformations'></a>
 <a id='pushtransform'></a>
-- ### 🌟 void PushTransform()
+- ### 🌟 void jela::Engine::PushTransform()
 Starts a new transformation by pushing a new matrix to the stack. All transformation functions that are called after PushTransform, will be part of one matrix. To end a transformation, call [`jela::Engine::PopTransform()`](#poptransform).
 After every PushTransform, a PopTransform should be called. 
 
 By pushing different Transforms, you can nest transformations as seen in [Usage Example](#transformations-usage-example). 
 <a id='poptransform'></a>
-- ### 🌟 void PopTransform()
+- ### 🌟 void jela::Engine::PopTransform()
 Ends a transformation by popping the last added transformation matrix of the stack. To start a transformation, call [`jela::Engine::PushTransform()`](#pushtransform). After every PushTransform, a PopTransform should be called. 
 
 <a id='translate'></a>
-- ### 🌟 void Translate(const jela::Vector2f& translation)
+- ### 🌟 void jela::Engine::Translate(const jela::Vector2f& translation)
 ```C++
 // All overloads
 void Translate(float xTranslation, float yTranslation);
@@ -1490,7 +1487,7 @@ Translates a drawable object by the specified translation along the axis of the 
 In order for a transformation like `jela::Engine::Translate()` to apply, it should be called after [`jela::Engine::PushTransform()`](#pushtransform) and before [`jela::Engine::PopTransform()`](#poptransform).
 
 <a id='rotate'></a>
-- ### 🌟 void Rotate(float angle, const jela::Point2f& pivotPoint)
+- ### 🌟 void jela::Engine::Rotate(float angle, const jela::Point2f& pivotPoint)
 ```C++
 //All overloads
 void Rotate(float angle, float xPivotPoint, float yPivotPoint);
@@ -1501,7 +1498,7 @@ Rotates a drawable object by the specified angle in a counter-clockwise manner a
 In order for a transformation like `jela::Engine::Rotate()` to apply, it should be called after [`jela::Engine::PushTransform()`](#pushtransform) and before [`jela::Engine::PopTransform()`](#poptransform).
 
 <a id='scale'></a>
-- ### 🌟 void Scale(float xScale, float yScale, const jela::Point2f& PointToScaleFrom)
+- ### 🌟 void jela::Engine::Scale(float xScale, float yScale, const jela::Point2f& PointToScaleFrom)
 ```C++
 //All overloads
 void Scale(float xScale, float yScale, float xPointToScaleFrom, float yPointToScaleFrom);
