@@ -12,82 +12,82 @@ You can find the documentation below. In case of experiencing any issues or want
 - 3.0 [Character Sets (Unicode)](#character-sets)
 - 4.0 [Main.cpp](#main-cpp)
 - 5.0 [Game class](#game-class)
-	- [void Initialize()](#initialize)
-	- [void Cleanup()](#cleanup)
-	- [void Tick()](#tick)
-	- [void Draw() const](#draw)
-	- [void KeyDown(int virtualKeycode)](#keydown)
-	- [void KeyDownThisFrame(int virtualKeycode)](#keydownthisframe)
-	- [void KeyUp(int virtualKeycode)](#keyup)
-	- [void HandleControllerInput()](#handlecontrollerinput)
-	- [void MouseDown(jela::MouseButtons buttonDownThisFrame, float x, float y, jela::MouseButtons allDownButtons)](#mousedown)
-	- [void MouseUp(jela::MouseButtons buttonDownThisFrame, float x, float y, jela::MouseButtons allDownButtons)](#mouseup)
-	- [void MouseDoubleClick(jela::MouseButtons buttonDownThisFrame, float x, float y, jela::MouseButtons allDownButtons)](#mousedoubleclick)
-	- [void MouseMove(float x, float y, jela::MouseButtons allDownButtons)](#mousemove)
-	- [void MouseWheelTurn(float x, float y, int turnDistance, jela::MouseButtons allDownButtons)](#mousewheelturn)
+	- [void Game::Initialize()](#initialize)
+	- [void Game::Cleanup()](#cleanup)
+	- [void Game::Tick()](#tick)
+	- [void Game::Draw() const](#draw)
+	- [void Game::KeyDown(int virtualKeycode)](#keydown)
+	- [void Game::KeyDownThisFrame(int virtualKeycode)](#keydownthisframe)
+	- [void Game::KeyUp(int virtualKeycode)](#keyup)
+	- [void Game::HandleControllerInput()](#handlecontrollerinput)
+	- [void Game::MouseDown(jela::MouseButtons buttonDownThisFrame, float x, float y, jela::MouseButtons allDownButtons)](#mousedown)
+	- [void Game::MouseUp(jela::MouseButtons buttonDownThisFrame, float x, float y, jela::MouseButtons allDownButtons)](#mouseup)
+	- [void Game::MouseDoubleClick(jela::MouseButtons buttonDownThisFrame, float x, float y, jela::MouseButtons allDownButtons)](#mousedoubleclick)
+	- [void Game::MouseMove(float x, float y, jela::MouseButtons allDownButtons)](#mousemove)
+	- [void Game::MouseWheelTurn(float x, float y, int turnDistance, jela::MouseButtons allDownButtons)](#mousewheelturn)
 
 - 6.0 [Data Types](#data-types)
 	- [struct jela::Point2f](#point2f)
-		- [bool operator==(const jela::Point2f& rhs) const](#point2f-operator-equalequal)
-		- [bool operator!=(const jela::Point2f& rhs) const](#point2f-operator-notequal)
+		- [bool jela::Point2f::operator==(const jela::Point2f& rhs) const](#point2f-operator-equalequal)
+		- [bool jela::Point2f::operator!=(const jela::Point2f& rhs) const](#point2f-operator-notequal)
 	- [struct jela::Rectf](#rectf)
 	- [struct jela::Ellipsef](#ellipsef)
 	- [struct jela::Circlef](#circlef)
 	- [struct jela::Vector2f](#vector2f)
-		- [static float Dot(const jela::Vector2f& first, const jela::Vector2f& second)](#dot)
-		- [static float Cross(const jela::Vector2f& first, const jela::Vector2f& second)](#cross)
-		- [static float AngleBetween(const jela::Vector2f& first, const jela::Vector2f& second)](#anglebetween)
-		- [static jela::Vector2f Reflect(const jela::Vector2f& vector, const jela::Vector2f& surfaceNormal)](#reflect)
-		- [tstring ToString(uint8_t decimalPrecision = 1) const](#tostring)
-		- [float Length() const](#length)
-		- [float SquaredLength() const](#squaredlength)
-		- [jela::Vector2f Normalized() const](#normalized)
-		- [jela::Vector2f& Normalize()](#normalize)
-		- [jela::Vector2f Orthogonal() const](#orthogonal)
-		- [jela::Vector2f operator-() const](#vector2f-operator-unary-minus)
-		- [jela::Vector2f operator+() const](#vector2f-operator-unary-plus)
-		- [jela::Vector2f operator-(const jela::Vector2f& rhs) const](#vector2f-operator-minus)
-		- [jela::Vector2f operator+(const jela::Vector2f& rhs) const](#vector2f-operator-plus)
-		- [jela::Vector2f& operator-=(const jela::Vector2f& rhs)](#vector2f-operator-minusequals)
-		- [jela::Vector2f& operator+=(const jela::Vector2f& rhs)](#vector2f-operator-plusequals)
-		- [jela::Vector2f operator*(jela::cArithmetic auto rhs) const](#vector2f-operator-mul)
-		- [jela::Vector2f operator/(jela::cArithmetic auto rhs) const](#vector2f-operator-div)
-		- [jela::Vector2f& operator*=(jela::cArithmetic auto rhs)](#vector2f-operator-mulequals)
-		- [jela::Vector2f& operator/=(jela::cArithmetic auto rhs)](#vector2f-operator-divequals)
-		- [bool operator==(const jela::Vector2f& rhs) const](#vector2f-operator-equalequal)
-		- [bool operator!=(const jela::Vector2f& rhs) const](#vector2f-operator-notequal)
+		- [static float jela::Vector2f::Dot(const jela::Vector2f& first, const jela::Vector2f& second)](#dot)
+		- [static float jela::Vector2f::Cross(const jela::Vector2f& first, const jela::Vector2f& second)](#cross)
+		- [static float jela::Vector2f::AngleBetween(const jela::Vector2f& first, const jela::Vector2f& second)](#anglebetween)
+		- [static jela::Vector2f jela::Vector2f::Reflect(const jela::Vector2f& vector, const jela::Vector2f& surfaceNormal)](#reflect)
+		- [tstring jela::Vector2f::ToString(uint8_t decimalPrecision = 1) const](#tostring)
+		- [float jela::Vector2f::Length() const](#length)
+		- [float jela::Vector2f::SquaredLength() const](#squaredlength)
+		- [jela::Vector2f jela::Vector2f::Normalized() const](#normalized)
+		- [jela::Vector2f& jela::Vector2f::Normalize()](#normalize)
+		- [jela::Vector2f jela::Vector2f::Orthogonal() const](#orthogonal)
+		- [jela::Vector2f jela::Vector2f::operator-() const](#vector2f-operator-unary-minus)
+		- [jela::Vector2f jela::Vector2f::operator+() const](#vector2f-operator-unary-plus)
+		- [jela::Vector2f jela::Vector2f::operator-(const jela::Vector2f& rhs) const](#vector2f-operator-minus)
+		- [jela::Vector2f jela::Vector2f::operator+(const jela::Vector2f& rhs) const](#vector2f-operator-plus)
+		- [jela::Vector2f& jela::Vector2f::operator-=(const jela::Vector2f& rhs)](#vector2f-operator-minusequals)
+		- [jela::Vector2f& jela::Vector2f::operator+=(const jela::Vector2f& rhs)](#vector2f-operator-plusequals)
+		- [jela::Vector2f jela::Vector2f::operator*(jela::cArithmetic auto rhs) const](#vector2f-operator-mul)
+		- [jela::Vector2f jela::Vector2f::operator/(jela::cArithmetic auto rhs) const](#vector2f-operator-div)
+		- [jela::Vector2f& jela::Vector2f::operator*=(jela::cArithmetic auto rhs)](#vector2f-operator-mulequals)
+		- [jela::Vector2f& jela::Vector2f::operator/=(jela::cArithmetic auto rhs)](#vector2f-operator-divequals)
+		- [bool jela::Vector2f::operator==(const jela::Vector2f& rhs) const](#vector2f-operator-equalequal)
+		- [bool jela::Vector2f::operator!=(const jela::Vector2f& rhs) const](#vector2f-operator-notequal)
 
 	- [class jela::Geometry](#geometry)
-		- [virtual void Move(float x, float y)](#geometry-move)
-		- [const jela::Vector2f& GetTranslation() const](#geometry-gettranslation)
+		- [virtual void jela::Geometry::Move(float x, float y)](#geometry-move)
+		- [const jela::Vector2f& jela::Geometry::GetTranslation() const](#geometry-gettranslation)
 		
 	- [class jela::Polygon](#polygon)
-		- [bool Recreate(const std::vector\<jela::Point2f\>& points, bool closeSegment = true)](#polygon-recreate)
-		- [virtual void ResetPosition()](#polygon-resetposition)
-		- [virtual void Move(float x, float y)](#polygon-move)
-		- [std::vector\<jela::Point2f\> GetOriginalPoints() const](#polygon-getoriginalpoints)
-		- [const std::vector\<jela::Point2f\>& GetPoints() const](#polygon-getpoints)
-		- [bool IsPointInside(const jela::Point2f& point) const](#polygon-ispointinside)
+		- [bool jela::Polygon::Recreate(const std::vector\<jela::Point2f\>& points, bool closeSegment = true)](#polygon-recreate)
+		- [virtual void jela::Polygon::ResetPosition()](#polygon-resetposition)
+		- [virtual void jela::Polygon::Move(float x, float y)](#polygon-move)
+		- [std::vector\<jela::Point2f\> jela::Polygon::GetOriginalPoints() const](#polygon-getoriginalpoints)
+		- [const std::vector\<jela::Point2f\>& jela::Polygon::GetPoints() const](#polygon-getpoints)
+		- [bool jela::Polygon::IsPointInside(const jela::Point2f& point) const](#polygon-ispointinside)
 
 	- [class jela::Arc](#arc)
-		- [bool Recreate(float radiusX, float radiusY, float startAngle, float angle, bool closeSegment)](#arc-recreate)
-		- [bool RecreateByRadius(float radiusX, float radiusY, bool closeSegment)](#arc-recreatebyradius)
-		- [bool RecreateByAngle(float startAngle, float angle, bool closeSegment)](#arc-recreatebyangle)
-		- [bool Recreate(const jela::Point2f& point1, const jela::Point2f& point2, bool clockwise, bool closeSegment)](#arc-recreatebypoints)
-		- [void SetPosition(float centerX, float centerY)](#arc-setposition)
-		- [jela::Point2f GetPosition() const](#arc-getposition)
-		- [const jela::Vector2f& GetRadius() const](#arc-getradius)
-		- [float GetStartAngle() const](#arc-getstartangle)
-		- [float GetAngle() const](#arc-getangle)
+		- [bool jela::Arc::Recreate(float radiusX, float radiusY, float startAngle, float angle, bool closeSegment)](#arc-recreate)
+		- [bool jela::Arc::RecreateByRadius(float radiusX, float radiusY, bool closeSegment)](#arc-recreatebyradius)
+		- [bool jela::Arc::RecreateByAngle(float startAngle, float angle, bool closeSegment)](#arc-recreatebyangle)
+		- [bool jela::Arc::Recreate(const jela::Point2f& point1, const jela::Point2f& point2, bool clockwise, bool closeSegment)](#arc-recreatebypoints)
+		- [void jela::Arc::SetPosition(float centerX, float centerY)](#arc-setposition)
+		- [jela::Point2f jela::Arc::GetPosition() const](#arc-getposition)
+		- [const jela::Vector2f& jela::Arc::GetRadius() const](#arc-getradius)
+		- [float jela::Arc::GetStartAngle() const](#arc-getstartangle)
+		- [float jela::Arc::GetAngle() const](#arc-getangle)
 
 	- [Operator Overloads](#datatypes-operator-overloads)
-		- [jela::Vector2f operator*(jela::cArithmetic auto lhs, jela::Vector2f rhs)](#datatypes-operator-mul)
-		- [tostream& operator<<(tostream& lhs, const jela::Vector2f& rhs)](#datatypes-operator-insert)
-		- [jela::Point2f& operator+=(jela::Point2f& lhs, const jela::Vector2f& rhs)](#datatypes-operator-plusequals)
-		- [jela::Point2f operator+(const jela::Point2f& lhs, const jela::Vector2f& rhs)](#datatypes-operator-plus)
-		- [jela::Point2f& operator-=(jela::Point2f& lhs, const jela::Vector2f& rhs)](#datatypes-operator-minusequals)
-		- [jela::Point2f operator-(const jela::Point2f& lhs, const jela::Vector2f& rhs)](#datatypes-operator-pointminusvec)
-		- [jela::Vector2f operator-(const jela::Point2f& lhs, const jela::Point2f& rhs)](#datatypes-operator-pointminuspoint)
+		- [jela::Vector2f jela::operator*(jela::cArithmetic auto lhs, jela::Vector2f rhs)](#datatypes-operator-mul)
+		- [tostream& jela::operator<<(tostream& lhs, const jela::Vector2f& rhs)](#datatypes-operator-insert)
+		- [jela::Point2f& jela::operator+=(jela::Point2f& lhs, const jela::Vector2f& rhs)](#datatypes-operator-plusequals)
+		- [jela::Point2f jela::operator+(const jela::Point2f& lhs, const jela::Vector2f& rhs)](#datatypes-operator-plus)
+		- [jela::Point2f& jela::operator-=(jela::Point2f& lhs, const jela::Vector2f& rhs)](#datatypes-operator-minusequals)
+		- [jela::Point2f jela::operator-(const jela::Point2f& lhs, const jela::Vector2f& rhs)](#datatypes-operator-pointminusvec)
+		- [jela::Vector2f jela::operator-(const jela::Point2f& lhs, const jela::Point2f& rhs)](#datatypes-operator-pointminuspoint)
 
 - 7.0 [Rendering](#rendering)
 	- 7.1 [Colors](#colors) 
@@ -445,18 +445,18 @@ Let's go over its member functions:
 
 ### Management
 <a id='initialize'></a>
-- ### 🌟 void Initialize()
+- ### 🌟 void Game::Initialize()
 The Initialize function gets called immediately when `jela::Engine::Run()` starts, but before the window gets shown and before the game loop starts.
 Use this function to initialize objects and to set application specific values (FPS, Vsync, window scale, window size , window title, ...).
 <a id='cleanup'></a>
-- ### 🌟 void Cleanup()
+- ### 🌟 void Game::Cleanup()
 The Cleanup function get called as first when the ENGINE object gets destroyed (so when the application stops).
 Use this function to destroy objects that need manual memory management.
 
 ---
 <a id='tick'></a>
 ### Game Loop
-- ### 🌟 void Tick()
+- ### 🌟 void Game::Tick()
 
 The Tick function gets called every frame, right after the controller input is processed.
 Use this function to update your objects. When framerate independant movement is required, use `ENGINE.GetDeltaTime()` to scale speeds and velocities to real time. 
@@ -467,7 +467,7 @@ void Game::Tick()
 }
 ```
 <a id='draw'></a>
-- ### 🌟 void Draw() const
+- ### 🌟 void Game::Draw() const
 The Draw function gets called every frame, right after the Tick function is called.
 Use the provided Draw functions in here to render primitives, textures and strings to a Bitmap rendertarget. This Bitmap then gets rendered to the window rendertarget in the middle of the window (visible when stretching the window).
 
@@ -504,17 +504,17 @@ void Game::Draw()
 ---
 ### Keyboard Input
 <a id='keydown'></a>
-- ### 🌟 void KeyDown(int virtualKeycode)
+- ### 🌟 void Game::KeyDown(int virtualKeycode)
 The KeyDown function gets called when a key on the keyboard is held down.
 This function has a small delay after the first call has been made. After that, auto-repeat will be activated. (This is the exact same keyboard behaviour you're generally used to.)
 
 >[!TIP]	
 > In games you mostly want an immediate response when holding a key down. In this case, use [`jela::Engine::IsKeyPressed()`](#iskeypressed) throughout your code instead.
 <a id='keydownthisframe'></a>
-- ### 🌟 void KeyDownThisFrame(int virtualKeycode)
+- ### 🌟 void Game::KeyDownThisFrame(int virtualKeycode)
 The KeyDownThisFrame function gets called once, when a key on the keyboard is held down.
 <a id='keyup'></a>
-- ### 🌟 void KeyUp(int virtualKeycode)
+- ### 🌟 void Game::KeyUp(int virtualKeycode)
 The KeyUp function gets called once, when a key on the keyboard is released.
 
 > [!NOTE]	
@@ -528,7 +528,7 @@ The KeyUp function gets called once, when a key on the keyboard is released.
 ---
 ### Controller Input
 <a id='handlecontrollerinput'></a>
-- ### 🌟 void HandleControllerInput()
+- ### 🌟 void Game::HandleControllerInput()
 The HandleControllerInput function doesn't get called if [`jela::Engine::IsKeyboardActive()`](#iskeyboardactive) return `true`. If it returns `false`, HandleControllerInput gets called every frame, right before the Draw and Tick function.
 Use the provided Controller functions [`jela::Engine::ButtonDownThisFrame()`](#buttondownthisframe)  and [`jela::Engine::ButtonUpThisFrame()`](#buttonupthisframe) in here to check whether a button on a specific controller is pressed.
 
@@ -545,7 +545,7 @@ For a full explanation on how to use controller features, refer to [Controller I
 ---
 ### Mouse Input
 <a id='mousedown'></a>
-- ### 🌟 void MouseDown(jela::MouseButtons buttonDownThisFrame, float x, float y, jela::MouseButtons allDownButtons)
+- ### 🌟 void Game::MouseDown(jela::MouseButtons buttonDownThisFrame, float x, float y, jela::MouseButtons allDownButtons)
 The MouseDown function is called once when the left, right or middle button is down. It passes the current x- and y-coordinates of the cursor originating from the game's origin. The `allDownbuttons` argument contains all the extra buttons that were down upon call.
 ```C++
 void Game::MouseDown(jela::MouseButtons buttonDownThisFrame, float x, float y, jela::MouseButtons allDownButtons)
@@ -556,7 +556,7 @@ void Game::MouseDown(jela::MouseButtons buttonDownThisFrame, float x, float y, j
 ```
 For a full explanation on how to use Mouse features, refer to [Keyboard and Mouse Input](#keyboard-and-mouses-input).
 <a id='mouseup'></a>
-- ### 🌟 void MouseUp(jela::MouseButtons buttonDownThisFrame, float x, float y, jela::MouseButtons allDownButtons)
+- ### 🌟 void Game::MouseUp(jela::MouseButtons buttonDownThisFrame, float x, float y, jela::MouseButtons allDownButtons)
 The MouseUp function is called once when the left, right or middle button is released. It passes the current x- and y-coordinates of the cursor originating from the game's origin. The `allDownbuttons` argument contains all the extra buttons that were down upon call.
 ```C++
 void Game::MouseUp(jela::MouseButtons buttonDownThisFrame, float x, float y, jela::MouseButtons allDownButtons)
@@ -567,7 +567,7 @@ void Game::MouseUp(jela::MouseButtons buttonDownThisFrame, float x, float y, jel
 ```
 For a full explanation on how to use Mouse features, refer to [Keyboard and Mouse Input](#keyboard-and-mouses-input).
 <a id='mousedoubleclick'></a>
-- ### 🌟 void MouseDoubleClick(jela::MouseButtons buttonDownThisFrame, float x, float y, jela::MouseButtons allDownButtons)
+- ### 🌟 void Game::MouseDoubleClick(jela::MouseButtons buttonDownThisFrame, float x, float y, jela::MouseButtons allDownButtons)
 The MouseDoubleClick function is called once when the left, right or middle button finished a double-click sequence. It passes the current x- and y-coordinates of the cursor originating from the game's origin. The `allDownbuttons` argument contains all the extra buttons that were down upon call.
 ```C++
 void Game::MouseDoubleClick(jela::MouseButtons buttonDownThisFrame, float x, float y, jela::MouseButtons allDownButtons)
@@ -578,7 +578,7 @@ void Game::MouseDoubleClick(jela::MouseButtons buttonDownThisFrame, float x, flo
 ```
 For a full explanation on how to use Mouse features, refer to [Keyboard and Mouse Input](#keyboard-and-mouses-input).
 <a id='mousemove'></a>
-- ### 🌟 void MouseMove(float x, float y, jela::MouseButtons allDownButtons)
+- ### 🌟 void Game::MouseMove(float x, float y, jela::MouseButtons allDownButtons)
 The MouseMove function is called every time the mouse moves over the window. It passes the current x- and y-coordinates of the cursor originating from the game's origin. The `allDownbuttons` argument contains all the extra buttons that were down upon call.
 ```C++
 void Game::MouseMove(float x, float y, jela::MouseButtons allDownButtons)
@@ -590,7 +590,7 @@ void Game::MouseMove(float x, float y, jela::MouseButtons allDownButtons)
 
 For a full explanation on how to use Mouse features, refer to [Keyboard and Mouse Input](#keyboard-and-mouses-input).
 <a id='mousewheelturn'></a>
-- ### 🌟 void MouseWheelTurn(float x, float y, int turnDistance, jela::MouseButtons allDownButtons)
+- ### 🌟 void Game::MouseWheelTurn(float x, float y, int turnDistance, jela::MouseButtons allDownButtons)
 The MouseWheelTurn function is called every time the mouse wheel turns when the cursor is located in the game window. It passes the current x- and y-coordinates of the cursor originating from the game's origin. It also passes the turndistance of the wheel indicating how much the wheel has turned and in which direction. The `allDownbuttons` argument contains all the extra buttons that were down upon call.
 ```C++
 void Game::MouseWheelTurn(float x, float y, int turnDistance, jela::MouseButtons allDownButtons)
@@ -618,10 +618,8 @@ For a full explanation on how to use Mouse features, refer to [Keyboard and Mous
 	explicit jela::Point2f(float x, float y);
 	```
 	Represents a point owning a x- and y-coordinate.
-
-	Let's go over the member functions:
 <a id='point2f-operator-equalequal'></a>
-	- ### 🌟 bool operator==(const jela::Point2f& rhs) const
+	- ### 🌟 bool jela::Point2f::operator==(const jela::Point2f& rhs) const
 	Returns `true` when the x and y components of the right-hand-side Point2f are respectively equal to the left-hand-side Point2f.
 	
 	Usage:
@@ -633,7 +631,7 @@ For a full explanation on how to use Mouse features, refer to [Keyboard and Mous
 	bool p1EqualToP2 = point1 == point2; // false
 	bool p1EqualToP3 = point1 == point3; // true
 	```
-	- ### 🌟 bool operator!=(const jela::Point2f& rhs) const<a id='point2f-operator-notequal'></a>
+	- ### 🌟 bool jela::Point2f::operator!=(const jela::Point2f& rhs) const<a id='point2f-operator-notequal'></a>
 	Returns `true` when the x and y components of the right-hand-side Point2f are not respectively equal to the left-hand-side Point2f.
 	
 	Usage:
@@ -694,11 +692,9 @@ Represents a circle based on a center point utilising a singular, 360 degrees ra
 	jela::Vector2f(const jela::Point2f& startPoint, const jela::Point2f& endPoint); 
 	```
 	Represents a vector by its x- and y-components.
-
-	Let's go over the member functions:
-	- ### 🌟 static float Dot(const jela::Vector2f& first, const jela::Vector2f& second)<a id='dot'></a>
+	- ### 🌟 static float jela::Vector2f::Dot(const jela::Vector2f& first, const jela::Vector2f& second)<a id='dot'></a>
 	Returns the result of the Dot product of the two vectors. If the vectors are perpendicular, the result is equal to 0. If the two vectors lay in the same direction, the result is simply the product of their lengths.
-	- ### 🌟 static float Cross(const jela::Vector2f& first, const jela::Vector2f& second)<a id='cross'></a>
+	- ### 🌟 static float jela::Vector2f::Cross(const jela::Vector2f& first, const jela::Vector2f& second)<a id='cross'></a>
 	Returns the result of the 2D Cross product of the two vectors. The result is equal to the area of the parallellogram formed by the two vectors. The result is also equal to the magnitude of the vector that would result in 3D. If the result is equal to 0, the two vectors are parallel.
 	
 	![cross-product-area](https://github.com/user-attachments/assets/9fded3df-9698-451d-801d-4f88028fd2fe)  
@@ -715,10 +711,10 @@ Represents a circle based on a center point utilising a singular, 360 degrees ra
 	<img width="469" height="354" alt="Handedness" src="https://github.com/user-attachments/assets/ba76c0e8-b198-479f-b485-97d89b43afce" />
 	
 	For example, crossing the x-axis with the y-axis results in the positive z-axis. Crossing the y-axis with the x-axis would result in the negative z-axis.
-	- ### 🌟 static float AngleBetween(const jela::Vector2f& first, const jela::Vector2f& second)<a id='anglebetween'></a>
+	- ### 🌟 static float jela::Vector2f::AngleBetween(const jela::Vector2f& first, const jela::Vector2f& second)<a id='anglebetween'></a>
 	Returns the angle between the two specified vectors. The angle can range from -180 to 180 degrees, positive being counter clockwise and negative being clockwise.
 
-	- ### 🌟 static jela::Vector2f Reflect(const jela::Vector2f& vector, const jela::Vector2f& surfaceNormal)<a id='reflect'></a>
+	- ### 🌟 static jela::Vector2f jela::Vector2f::Reflect(const jela::Vector2f& vector, const jela::Vector2f& surfaceNormal)<a id='reflect'></a>
 	Returns a reflected version of the specified vector over the surface normal.
 	
 	```C++
@@ -744,7 +740,7 @@ Represents a circle based on a center point utilising a singular, 360 degrees ra
 	```
 	<img width="434" height="160" alt="Screenshot 2025-08-15 221621" src="https://github.com/user-attachments/assets/2c7516e2-c87e-48fa-980e-ae7d8732db7e" />
 
-	- ### 🌟 tstring ToString(uint8_t decimalPrecision = 1) const<a id='tostring'></a>
+	- ### 🌟 tstring jela::Vector2f::ToString(uint8_t decimalPrecision = 1) const<a id='tostring'></a>
 	Formats the data of the vector into a string structure `( x, y )` and returns the string. `decimalPrecision` speciefies how many decimal numbers after the comma should be visible.
 	```C++
 	static const jela::Vector2f vec1{ 200.f, -100.f };
@@ -764,21 +760,21 @@ Represents a circle based on a center point utilising a singular, 360 degrees ra
 	```
 	<img width="190" height="36" alt="Screenshot 2025-08-16 160129" src="https://github.com/user-attachments/assets/c40ec3f3-a295-4725-8b38-b511d96c6a09" />
 	
-	- ### 🌟 float Length() const<a id='length'></a>
+	- ### 🌟 float jela::Vector2f::Length() const<a id='length'></a>
 	Returns the magnitude of the vector. This function uses `sqrtf()` inside which is a heavy operation. When e.g. comparing magnitudes, it is recommended using [`jela::Vector2f::SquaredLength()`](#squaredlength) instead.
 
-	- ### 🌟 float SquaredLength() const<a id='squaredlength'></a>
+	- ### 🌟 float jela::Vector2f::SquaredLength() const<a id='squaredlength'></a>
 	Returns the squared magnitude of the vector. Use this when you want to avoid the heavy `sqrtf()` call for e.g. comparing magnitudes.
 
-	- ### 🌟 jela::Vector2f Normalized() const<a id='normalized'></a>
+	- ### 🌟 jela::Vector2f jela::Vector2f::Normalized() const<a id='normalized'></a>
 	Returns a normalized version (magnitude == 1) of the vector. This does not modify the data of the original vector.
 	Can be heavy since it calls [`jela::Vector2f::Length()`](#length) to calculate the normalized components.
 
-	- ### 🌟 jela::Vector2f& Normalize()<a id='normalize'></a>
+	- ### 🌟 jela::Vector2f& jela::Vector2f::Normalize()<a id='normalize'></a>
 	Normalizes the vector (magnitude == 1) and returns the result. This modifies the data of the vector.
 	Can be heavy since it calls [`jela::Vector2f::Length()`](#length) to calculate the normalized components.
 	
-	- ### 🌟 jela::Vector2f Orthogonal() const<a id='orthogonal'></a>
+	- ### 🌟 jela::Vector2f jela::Vector2f::Orthogonal() const<a id='orthogonal'></a>
 	Returns an orthogonal version of the vector by creating vector `{-y, x}`.
 	```C++
 	static const jela::Vector2f vec1{ 200.f, -100.f };
@@ -798,40 +794,40 @@ Represents a circle based on a center point utilising a singular, 360 degrees ra
 	```
 	<img width="374" height="363" alt="Screenshot 2025-08-16 155037" src="https://github.com/user-attachments/assets/7c78f809-6360-4336-a8ba-404786ba3ac0" />
 
-	- ### 🌟 jela::Vector2f operator-() const<a id='vector2f-operator-unary-minus'></a>
+	- ### 🌟 jela::Vector2f jela::Vector2f::operator-() const<a id='vector2f-operator-unary-minus'></a>
 	Takes the opposite of the components of the vector and returns a copy.
 	```C++
 	jela::Vector2f vector1{ 200.f, 300.f};
 	jela::Vector2f oppositeVector{ -vector1 }; // (-200.f, -300.f)
 	```
-	- ### 🌟 jela::Vector2f operator+() const<a id='vector2f-operator-unary-plus'></a>
+	- ### 🌟 jela::Vector2f jela::Vector2f::operator+() const<a id='vector2f-operator-unary-plus'></a>
 	Returns a copy of the vector.
 	```C++
 	jela::Vector2f vector1{ 200.f, 300.f};
 	jela::Vector2f vector2{ +vector1 }; // (200.f, 300.f)
 	```
-	- ### 🌟 jela::Vector2f operator-(const jela::Vector2f& rhs) const<a id='vector2f-operator-minus'></a>
+	- ### 🌟 jela::Vector2f jela::Vector2f::operator-(const jela::Vector2f& rhs) const<a id='vector2f-operator-minus'></a>
 	Subtracts the components of the right-hand-side vector off of the components of the left-hand-side vector, respectively, and returns a copy.
 	```C++
 	jela::Vector2f vector1{ 200.f, 300.f};
 	jela::Vector2f vector2{ 50.f, 50.f};
 	jela::Vector2f result{ vector1 - vector2 }; // (150.f, 250.f)
 	```
-	- ### 🌟 jela::Vector2f operator+(const jela::Vector2f& rhs) const<a id='vector2f-operator-plus'></a>
+	- ### 🌟 jela::Vector2f jela::Vector2f::operator+(const jela::Vector2f& rhs) const<a id='vector2f-operator-plus'></a>
 	Adds the components of the right-hand-side vector to the components of the left-hand-side vector, respectively, and returns a copy.
 	```C++
 	jela::Vector2f vector1{ 200.f, 300.f};
 	jela::Vector2f vector2{ 50.f, 50.f};
 	jela::Vector2f result{ vector1 + vector2 }; // (250.f, 350.f)
 	```
-	- ### 🌟 jela::Vector2f& operator-=(const jela::Vector2f& rhs)<a id='vector2f-operator-minusequals'></a>
+	- ### 🌟 jela::Vector2f& jela::Vector2f::operator-=(const jela::Vector2f& rhs)<a id='vector2f-operator-minusequals'></a>
 	Subtracts the components of the right-hand-side vector off of the components of the left-hand-side vector, respectively, by modifying the left-hand-side vector.
 	```C++
 	jela::Vector2f vector1{ 200.f, 300.f};
 	jela::Vector2f vector2{ 50.f, 50.f};
 	vector1 -= vector2; // vector1 => (150.f, 250.f)
 	```
-	- ### 🌟 jela::Vector2f& operator+=(const jela::Vector2f& rhs)<a id='vector2f-operator-plusequals'></a>
+	- ### 🌟 jela::Vector2f& jela::Vector2f::operator+=(const jela::Vector2f& rhs)<a id='vector2f-operator-plusequals'></a>
 	Adds the components of the right-hand-side vector to the components of the left-hand-side vector, respectively, by modifying the left-hand-side vector.
 	```C++
 	jela::Vector2f vector1{ 200.f, 300.f};
@@ -839,35 +835,35 @@ Represents a circle based on a center point utilising a singular, 360 degrees ra
 	vector1 += vector2; // vector1 => (250.f, 350.f)
 	```
 
-	- ### 🌟 jela::Vector2f operator*(jela::cArithmetic auto rhs) const<a id='vector2f-operator-mul'></a>
+	- ### 🌟 jela::Vector2f jela::Vector2f::operator*(jela::cArithmetic auto rhs) const<a id='vector2f-operator-mul'></a>
 	Multiplies the components of the vector with the specified Arithmetic argument (int, float, ...) and returns a copy.
 	```C++
 	jela::Vector2f vector1{ 2.f, 3.f};
 	jela::Vector2f result{ vector1 * 4.0 }; // (8.f, 12.f)
 	```
 
-	- ### 🌟 jela::Vector2f operator/(jela::cArithmetic auto rhs) const<a id='vector2f-operator-div'></a>
+	- ### 🌟 jela::Vector2f jela::Vector2f::operator/(jela::cArithmetic auto rhs) const<a id='vector2f-operator-div'></a>
 	Divides the components of the vector with the specified Arithmetic argument (int, float, ...) and returns a copy.
 	```C++
 	jela::Vector2f vector1{ 2.f, 3.f};
 	jela::Vector2f result{ vector1 / 4.0 }; // (0.5f, 0.75f)
 	```
 
-	- ### 🌟 jela::Vector2f& operator*=(jela::cArithmetic auto rhs)<a id='vector2f-operator-mulequals'></a>
+	- ### 🌟 jela::Vector2f& jela::Vector2f::operator*=(jela::cArithmetic auto rhs)<a id='vector2f-operator-mulequals'></a>
 	Multiplies the components of the vector with the specified Arithmetic argument (int, float, ...) by modifying the data of the vector and returns the result.
 	```C++
 	jela::Vector2f vector1{ 2.f, 3.f};
 	vector1 *= 3; // vector1 => (6.f, 9.f)
 	```
 
-	- ### 🌟 jela::Vector2f& operator/=(jela::cArithmetic auto rhs)<a id='vector2f-operator-divequals'></a>
+	- ### 🌟 jela::Vector2f& jela::Vector2f::operator/=(jela::cArithmetic auto rhs)<a id='vector2f-operator-divequals'></a>
 	Divides the components of the vector with the specified Arithmetic argument (int, float, ...) by modifying the data of the vector and returns the result.
 	```C++
 	jela::Vector2f vector1{ 2.f, 3.f};
 	vector1 /= 4; // vector1 => (0.5f, 0.75f)
 	```
 
-	- ### 🌟 bool operator==(const jela::Vector2f& rhs) const<a id='vector2f-operator-equalequal'></a>
+	- ### 🌟 bool jela::Vector2f::operator==(const jela::Vector2f& rhs) const<a id='vector2f-operator-equalequal'></a>
 	Returns `true` when the x and y components of the right-hand-side vector are respectively equal to the left-hand-side vector.
 	
 	```C++
@@ -879,7 +875,7 @@ Represents a circle based on a center point utilising a singular, 360 degrees ra
 	bool v1EqualToV3 = vec1 == vec3; // true
 	```
 
-	- ### 🌟 bool operator!=(const jela::Vector2f& rhs) const<a id='vector2f-operator-notequal'></a>
+	- ### 🌟 bool jela::Vector2f::operator!=(const jela::Vector2f& rhs) const<a id='vector2f-operator-notequal'></a>
 	Returns `true` when the x and y components of the right-hand-side vector are not respectively equal to the left-hand-side vector.
 	
 	```C++
@@ -893,16 +889,14 @@ Represents a circle based on a center point utilising a singular, 360 degrees ra
 ---
 - ### 🌟 class jela::Geometry<a id='geometry'></a>
 	Represents a form of geometry like polygons affected by a certain translation. This class is used as the abstract base class for the provided [`jela::Polygon`](#polygon) and [`jela::Arc`](#arc) classes. In general cases, you're not supposed to inherit from this, but for creative purposes, I chose to leave this class visible to the public.
-	
-	Let's go over the member functions:
-	- ### 🌟 virtual void Move(float x, float y)<a id='geometry-move'></a>
+	- ### 🌟 virtual void jela::Geometry::Move(float x, float y)<a id='geometry-move'></a>
 	```C++
 	// All overloads
 	virtual void jela::Geometry::Move(float x, float y);
 	virtual void jela::Geometry::Move(const jela::Vector2f& translation);
 	```
 	Adds the specified translation to the total translation.
-	- ### 🌟 const jela::Vector2f& GetTranslation() const<a id='geometry-gettranslation'></a>
+	- ### 🌟 const jela::Vector2f& jela::Geometry::GetTranslation() const<a id='geometry-gettranslation'></a>
 	Returns the total translation by which the Geometry has moved.
 ---
 - ### 🌟 class jela::Polygon<a id='polygon'></a>
@@ -913,28 +907,26 @@ Represents a circle based on a center point utilising a singular, 360 degrees ra
 	Represents a polygon made from points. Provide a vector of points to create a Polygon. `closeSegment` determines whether the last Point should connect to the first Point. Polygon is derived from [`jela::Geometry`](#geometry).
 	Creating a Geometry object (Polygon) is a heavy operation. Don't create your objects in your hot code path.
 	Upon creation, there's no added translation to the points.
-
-	Let's go over the member functions:
-	- ### 🌟 bool Recreate(const std::vector\<jela::Point2f\>& points, bool closeSegment = true)<a id='polygon-recreate'></a>
+	- ### 🌟 bool jela::Polygon::Recreate(const std::vector\<jela::Point2f\>& points, bool closeSegment = true)<a id='polygon-recreate'></a>
 	Recreates the entire base Geometry object, based on a new specified vector of points and returns whether creation was succesful. `closeSegment` determines whether the last Point should connect to the first Point. 
 	The Polygon keeps its previous translation. Use [`jela::Polygon::ResetPosition()`](#polygon-resetposition) to reset the translation.
 	Recreating the object is a heavy operation. Don't use this in your hot code path.
 
-	- ### 🌟 virtual void ResetPosition()<a id='polygon-resetposition'></a>
+	- ### 🌟 virtual void jela::Polygon::ResetPosition()<a id='polygon-resetposition'></a>
 	Resets the translation of the object. Points will have there original position upon creation.
 
-	- ### 🌟 virtual void Move(float x, float y)<a id='polygon-move'></a>
+	- ### 🌟 virtual void jela::Polygon::Move(float x, float y)<a id='polygon-move'></a>
 	```C++
 	// All overloads
 	virtual void jela::Polygon::Move(float x, float y);
 	virtual void jela::Polygon::Move(const jela::Vector2f& translation);
 	```
 	Translates the object by adding the specified translation to the total translation and to the points of the polygon.
-	- ### 🌟 std::vector\<jela::Point2f\> GetOriginalPoints() const<a id='polygon-getoriginalpoints'></a>
+	- ### 🌟 std::vector\<jela::Point2f\> jela::Polygon::GetOriginalPoints() const<a id='polygon-getoriginalpoints'></a>
 	Returns a vector of points without the translation. This function creates and returns a **copy** of a vector of points.
-	- ### 🌟 const std::vector\<jela::Point2f\>& GetPoints() const<a id='polygon-getpoints'></a>
+	- ### 🌟 const std::vector\<jela::Point2f\>& jela::Polygon::GetPoints() const<a id='polygon-getpoints'></a>
 	Returns a const reference vector of the translated points of the polygon.
-	- ### 🌟 bool IsPointInside(const jela::Point2f& point) const<a id='polygon-ispointinside'></a>
+	- ### 🌟 bool jela::Polygon::IsPointInside(const jela::Point2f& point) const<a id='polygon-ispointinside'></a>
 	Returns whether the specified point lies inside the polygon.
 ---
 - ### 🌟 class jela::Arc<a id='arc'></a>
@@ -946,22 +938,20 @@ Represents a circle based on a center point utilising a singular, 360 degrees ra
 	```
 	Represents an arc formed around a centerpoint utilizing a x and y radius. In genereal, you'll need to provide a startangle and the angle that the arc will be visible in. Or create an arc by specifying the 2 end points and which way it should rotate. `closeSegment` determines whether the start- and endpoint should be connected to the center. Arc is derived from [`jela::Geometry`](#geometry).
 	Creating a Geometry object (Arc) is a heavy operation. Don't create your objects in your hot code path.
-
-	Let's go over the member functions:
-	- ### 🌟 bool Recreate(float radiusX, float radiusY, float startAngle, float angle, bool closeSegment)<a id='arc-recreate'></a>
+	- ### 🌟 bool jela::Arc::Recreate(float radiusX, float radiusY, float startAngle, float angle, bool closeSegment)<a id='arc-recreate'></a>
 	Recreates the entire base Geometry object, based on new specified radii and angles and returns whether creation was succesful. `closeSegment` determines whether the start- and endpoint should be connected to the center.
 	The Arc keeps its previous center point (or translation). Use [`jela::Arc::SetPosition()`](#arc-setposition) to reset the translation.
 	Recreating the object is a heavy operation. Don't use this in your hot code path.
 
-	- ### 🌟 bool RecreateByRadius(float radiusX, float radiusY, bool closeSegment)<a id='arc-recreatebyradius'></a>
+	- ### 🌟 bool jela::Arc::RecreateByRadius(float radiusX, float radiusY, bool closeSegment)<a id='arc-recreatebyradius'></a>
 	Recreates the entire base Geometry object, based on new specified radii and returns whether creation was succesful. `closeSegment` determines whether the start- and endpoint should be connected to the center.
 	The Arc keeps its previous center point (or translation). Use [`jela::Arc::SetPosition()`](#arc-setposition) to reset the translation.
 	Recreating the object is a heavy operation. Don't use this in your hot code path.
-	- ### 🌟 bool RecreateByAngle(float startAngle, float angle, bool closeSegment)<a id='arc-recreatebyangle'></a>
+	- ### 🌟 bool jela::Arc::RecreateByAngle(float startAngle, float angle, bool closeSegment)<a id='arc-recreatebyangle'></a>
 	Recreates the entire base Geometry object, based on new specified angles and returns whether creation was succesful. `closeSegment` determines whether the start- and endpoint should be connected to the center.
 	The Arc keeps its previous center point (or translation). Use [`jela::Arc::SetPosition()`](#arc-setposition) to reset the translation.
 	Recreating the object is a heavy operation. Don't use this in your hot code path.
-	- ### 🌟 bool Recreate(const jela::Point2f& point1, const jela::Point2f& point2, bool clockwise, bool closeSegment)<a id='arc-recreatebypoints'></a>
+	- ### 🌟 bool jela::Arc::Recreate(const jela::Point2f& point1, const jela::Point2f& point2, bool clockwise, bool closeSegment)<a id='arc-recreatebypoints'></a>
 	Recreates the entire base Geometry object, by connecting the specified start- and endpoint and returns whether creation was succesful. `clockwise` determines whether the arc should turn clockwise or counter clockwise from the first point to the second point. `closeSegment` determines whether the start- and endpoint should be connected to the center.
 	The Arc keeps its previous center point (or translation). Use [`jela::Arc::SetPosition()`](#arc-setposition) to reset the translation.
 	Recreating the object is a heavy operation. Don't use this in your hot code path.
@@ -983,31 +973,31 @@ Represents a circle based on a center point utilising a singular, 360 degrees ra
 	```
 	<img width="106" height="126" alt="Screenshot 2025-08-17 220402" src="https://github.com/user-attachments/assets/03ad871b-51b8-4722-a7c2-acdd4244cee2" />
 
-	- ### 🌟 void SetPosition(float centerX, float centerY)<a id='arc-setposition'></a>
+	- ### 🌟 void jela::Arc::SetPosition(float centerX, float centerY)<a id='arc-setposition'></a>
 	```C++
 	// All overloads
 	void jela::Arc::SetPosition(const jela::Point2f& center);
 	void jela::Arc::SetPosition(float centerX, float centerY);
 	```
 	Sets the center point the arc is rotating around, which is equal to the Geometry's translation.
-	- ### 🌟 jela::Point2f GetPosition() const<a id='arc-getposition'></a>
+	- ### 🌟 jela::Point2f jela::Arc::GetPosition() const<a id='arc-getposition'></a>
 	Returns the center point the arc is rotating around, which is equal to the Geometry's translation.
-	- ### 🌟 const jela::Vector2f& GetRadius() const<a id='arc-getradius'></a>
+	- ### 🌟 const jela::Vector2f& jela::Arc::GetRadius() const<a id='arc-getradius'></a>
 	Returns the x and y radius, wrapped in a `jela::Vector2f` object.
-	- ### 🌟 float GetStartAngle() const<a id='arc-getstartangle'></a>
+	- ### 🌟 float jela::Arc::GetStartAngle() const<a id='arc-getstartangle'></a>
 	Returns the angle where the arc starts at. A positive angle is counter clockwise.
-	- ### 🌟 float GetAngle() const<a id='arc-getangle'></a>
+	- ### 🌟 float jela::Arc::GetAngle() const<a id='arc-getangle'></a>
 	Returns the angle the arc is visible for. A positive angle is counter clockwise.
 ---
 - ### 🌟 Operator Overloads<a id='datatypes-operator-overloads'></a>
 	Below you can find some operator overloads combining different data types:
-	- ### 🌟 jela::Vector2f operator*(jela::cArithmetic auto lhs, jela::Vector2f rhs)<a id='datatypes-operator-mul'></a>
+	- ### 🌟 jela::Vector2f jela::operator*(jela::cArithmetic auto lhs, jela::Vector2f rhs)<a id='datatypes-operator-mul'></a>
 	Multiplies the components of the right-hand-side vector with the specified Arithmetic argument (int, float, ...) and returns a copy.
 	```C++
 	jela::Vector2f vector1{ 2.f, 3.f };
 	jela::Vector2f result{ 4.0 * vector1 }; // (8.f, 12.f)
 	```
-	- ### 🌟 tostream& operator<<(tostream& lhs, const jela::Vector2f& rhs)<a id='datatypes-operator-insert'></a>
+	- ### 🌟 tostream& jela::operator<<(tostream& lhs, const jela::Vector2f& rhs)<a id='datatypes-operator-insert'></a>
 	Inserts the vector as a string to the output stream and returns that output strream.
 	```C++
 	jela::Vector2f vector1{1,f, 1.f};
@@ -1027,35 +1017,35 @@ Represents a circle based on a center point utilising a singular, 360 degrees ra
 	OutputDebugString(outputStream.str().c_str()); // Vector 1 => ( 1.000, 1.000 )
 	```
 
-	- ### 🌟 jela::Point2f& operator+=(jela::Point2f& lhs, const jela::Vector2f& rhs)<a id='datatypes-operator-plusequals'></a>
+	- ### 🌟 jela::Point2f& jela::operator+=(jela::Point2f& lhs, const jela::Vector2f& rhs)<a id='datatypes-operator-plusequals'></a>
 	Adds the components of the right-hand-side vector to the components of the left-hand-side point, respectively, by modifying the left-hand-side point.
 	```C++
 	jela::Point2f point{ 200.f, 300.f};
 	jela::Vector2f vector{ 50.f, 50.f};
 	point += vector; // point => (250.f, 350.f)
 	```
-	- ### 🌟 jela::Point2f operator+(const jela::Point2f& lhs, const jela::Vector2f& rhs)<a id='datatypes-operator-plus'></a>
+	- ### 🌟 jela::Point2f jela::operator+(const jela::Point2f& lhs, const jela::Vector2f& rhs)<a id='datatypes-operator-plus'></a>
 	Adds the components of the right-hand-side vector to the components of the left-hand-side point, respectively, and returns a new point.
 	```C++
 	jela::Point2f point{ 200.f, 300.f};
 	jela::Vector2f vector{ 50.f, 50.f};
 	jela::Point2f result{ point + vector }; // (250.f, 350.f)
 	```
-	- ### 🌟 jela::Point2f& operator-=(jela::Point2f& lhs, const jela::Vector2f& rhs)<a id='datatypes-operator-minusequals'></a>
+	- ### 🌟 jela::Point2f& jela::operator-=(jela::Point2f& lhs, const jela::Vector2f& rhs)<a id='datatypes-operator-minusequals'></a>
 	Subtracts the components of the right-hand-side vector off of the components of the left-hand-side point, respectively, by modifying the left-hand-side point.
 	```C++
 	jela::Point2f point{ 200.f, 300.f};
 	jela::Vector2f vector{ 50.f, 50.f};
 	point -= vector; // point => (150.f, 250.f)
 	```
-	- ### 🌟 jela::Point2f operator-(const jela::Point2f& lhs, const jela::Vector2f& rhs)<a id='datatypes-operator-pointminusvec'></a>
+	- ### 🌟 jela::Point2f jela::operator-(const jela::Point2f& lhs, const jela::Vector2f& rhs)<a id='datatypes-operator-pointminusvec'></a>
 	Subtracts the components of the right-hand-side vector off of the components of the left-hand-side point, respectively, and returns a new point.
 	```C++
 	jela::Point2f point{ 200.f, 300.f};
 	jela::Vector2f vector{ 50.f, 50.f};
 	jela::Point2f result{ point - vector }; // (150.f, 250.f)
 	```
-	- ### 🌟 jela::Vector2f operator-(const jela::Point2f& lhs, const jela::Point2f& rhs)<a id='datatypes-operator-pointminuspoint'></a>
+	- ### 🌟 jela::Vector2f jela::operator-(const jela::Point2f& lhs, const jela::Point2f& rhs)<a id='datatypes-operator-pointminuspoint'></a>
 	Calculates the vector from the right-hand-side point to the left-hand-side point and returns a new point.
 	```C++
 	jela::Point2f leftPoint{ 200.f, 100.f };
