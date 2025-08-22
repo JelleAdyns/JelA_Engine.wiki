@@ -132,7 +132,6 @@
 		- [void jela::Engine::SetTextFormat(jela::TextFormat* const pTextFormat)](#settextformat)
 
 	- 8.3 [Application Icon](#application-icon)
-
 	- 8.4 [Resource Manager](#resource-manager)
 		- [struct jela::ReferencePtr](#referenceptr)
 		- [class jela::ResourceManager](#resourcemanager)
@@ -1597,41 +1596,41 @@ void Game::Draw()
 
 # 8.0 Resources<a id='resources'></a>
 ## 8.1 Textures<a id='textures'></a>
-		- [class jela::Texture](#texture)
-			- [float jela::Texture::GetWidth() const](#texture-getwidth)
-			- [float jela::Texture::GetHeight() const](#texture-getheight)
+- ### 🌟 class jela::Texture<a id='texture'></a>
+	- ### 🌟 float jela::Texture::GetWidth() const<a id='texture-getwidth'></a>
+	- ### 🌟 float jela::Texture::GetHeight() const<a id='texture-getheight'></a>
 
 ## 8.2 Fonts<a id='fonts'></a>
-		- [class jela::Font](#font)
-			- [std::wstring jela::Texture::GetFontName() const](#font-getfontname)
+- ### 🌟 class jela::Font<a id='font'></a>
+	- ### 🌟 std::wstring jela::Texture::GetFontName() const<a id='font-getfontname'></a>
 
-		- [class jela::TextFormat](#textformat)
-			- [Enum Class jela::TextFormat::Horallignment](#horallignment)
-			- [Enum Class jela::TextFormat::Vertallignment](#vertAllignment)
-			- [float jela::TextFormat::GetFontSize() const](#getfontsize)
+- ### 🌟 class jela::TextFormat<a id='textformat'></a>
+	- ### 🌟 Enum Class jela::TextFormat::Horallignment<a id='horallignment'></a>
+	- ### 🌟 Enum Class jela::TextFormat::Vertallignment<a id='vertAllignment'></a>
+	- ### 🌟 float jela::TextFormat::GetFontSize() const<a id='getfontsize'></a>
 
-		- [void jela::Engine::SetFont(const jela::Font* const pFont)](#setfont)
-		- [void jela::Engine::SetTextFormat(jela::TextFormat* const pTextFormat)](#settextformat)
+- ### 🌟 void jela::Engine::SetFont(const jela::Font* const pFont)<a id='setfont'></a>
+- ### 🌟 void jela::Engine::SetTextFormat(jela::TextFormat* const pTextFormat)<a id='settextformat'></a>
 
 ## 8.3 Application Icon<a id='application'></a>
 
 ## 8.4 Resource Manager<a id='resource-manager'></a>
-		- [struct jela::ReferencePtr](#referenceptr)
-		- [class jela::ResourceManager](#resourcemanager)
-			- [void jela::ResourceManager::GetTexture(const tstring& file, jela::ReferencePtr\<jela::Texture\>& pointerToAssignTo)](#gettexture)
-			- [void jela::ResourceManager::RemoveTexture(const tstring& file)](#removetexture)
-			- [void jela::ResourceManager::RemoveAllTextures()](#removealltextures)
-			- [void jela::ResourceManager::GetFont(const tstring& fontName, jela::ReferencePtr\<jela::Font\>& pointerToAssignTo, bool fromFile = false)](#getfont)
-			- [void jela::ResourceManager::RemoveFont(const tstring& fontName)](#removefont)
-			- [void jela::ResourceManager::RemoveAllFonts()](#removeallfonts)
-			- [const tstring& jela::ResourceManager::GetDataPath() const](#getdatapath)
-			- [const jela::Font* const jela::ResourceManager::GetCurrentFont() const](#getcurrentfont)
-			- [const jela::TextFormat* const jela::ResourceManager::GetCurrentTextFormat() const](#getcurrenttextformat)
-			- [void jela::ResourceManager::SetDataPath(const tstring& newPath)](#setdatapath)
-			- [void jela::ResourceManager::SetCurrentFont(const jela::Font* const pFont)](#setcurrentfont)
-			- [void jela::ResourceManager::SetCurrentTextFormat(jela::TextFormat* const pTextFormat)](#setcurrenttextformat)
+- ### 🌟 struct jela::ReferencePtr<a id='referenceptr'></a>
+- ### 🌟 class jela::ResourceManager<a id='resourcemanager'></a>
+	- ### 🌟 void jela::ResourceManager::GetTexture(const tstring& file, jela::ReferencePtr\<jela::Texture\>& pointerToAssignTo)<a id='gettexture'></a>
+	- ### 🌟 void jela::ResourceManager::RemoveTexture(const tstring& file)<a id='removetexture'></a>
+	- ### 🌟 void jela::ResourceManager::RemoveAllTextures()<a id='removealltextures'></a>
+	- ### 🌟 void jela::ResourceManager::GetFont(const tstring& fontName, jela::ReferencePtr\<jela::Font\>& pointerToAssignTo, bool fromFile = false)<a id='getfont'></a>
+	- ### 🌟 void jela::ResourceManager::RemoveFont(const tstring& fontName)<a id='removefont'></a>
+	- ### 🌟 void jela::ResourceManager::RemoveAllFonts()<a id='removeallfonts'></a>
+	- ### 🌟 const tstring& jela::ResourceManager::GetDataPath() const<a id='getdatapath'></a>
+	- ### 🌟 const jela::Font* const jela::ResourceManager::GetCurrentFont() const<a id='getcurrentfont'></a>
+	- ### 🌟 const jela::TextFormat* const jela::ResourceManager::GetCurrentTextFormat() const<a id='getcurrenttextformat'></a>
+	- ### 🌟 void jela::ResourceManager::SetDataPath(const tstring& newPath)<a id='setdatapath'></a>
+	- ### 🌟 void jela::ResourceManager::SetCurrentFont(const jela::Font* const pFont)<a id='setcurrentfont'></a>
+	- ### 🌟 void jela::ResourceManager::SetCurrentTextFormat(jela::TextFormat* const pTextFormat)<a id='setcurrenttextformat'></a>
 
-		- [jela::Engine::ResourceMngr()](#resourcemngr)
+- ### 🌟 jela::Engine::ResourceMngr()<a id='resourcemngr'></a>
 
 # 9.0 Audio<a id='audio'></a>
 ## 9.1 Audio Locator<a id='audio-locator'></a>
