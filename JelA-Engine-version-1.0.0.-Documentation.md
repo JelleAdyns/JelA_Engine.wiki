@@ -1,4 +1,4 @@
-### First official version of the JelA Engine! 
+# Documentation regarding the first official version of the JelA Engine! 
 
 # Table of Contents
 - 1.0 [Setup](#setup)
