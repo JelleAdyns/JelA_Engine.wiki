@@ -1,5 +1,3 @@
-# Documentation regarding the first official version of the JelA Engine! 
-
 # Table of Contents
 - 1.0 [Setup](#setup)
 - 2.0 [Mathematical Coordinatesystem](#mathematical-coordinatesystem)
