@@ -188,12 +188,12 @@ You can find the documentation below. In case of experiencing any issues or want
 
 - 11.0 [Observers](#observers)
 	- [class jela::Observer](#observer)
-                - [virtual void Notify(Args...  args)](#notify)
-                - [virtual void OnSubjectDestroy()](#onsubjectdestroy)
+		- [virtual void jela::Observer::Notify(Args...  args)](#notify)
+		- [virtual void jela::Observer::OnSubjectDestroy(jela::Subject<Args...>* pSubject)](#onsubjectdestroy)
 	- [class jela::Subject](#subject)
-		- [void AddObserver(jela::Observer\<Args... \>* pObserver)](#addobserver)
-		- [void RemoveObserver(jela::Observer\<Args... \>* pObserver)](#removeobserver)
-		- [void NotifyObservers(Args...  args)](#notifyobservers)
+		- [void jela::Subject::AddObserver(jela::Observer\<Args... \>* pObserver)](#addobserver)
+		- [void jela::Subject::RemoveObserver(jela::Observer\<Args... \>* pObserver)](#removeobserver)
+		- [void jela::Subject::NotifyObservers(Args...  args)](#notifyobservers)
 	- [Usage Example](#observers-usage-example)
 
 - 12.0 [Utils](#utils)
@@ -1885,19 +1885,17 @@ The Observer pattern is a way of sending messages to a certain object in a non-c
 Some object has a subject that notifies all objects, implementing the observer interface, that are registered to it.
 - ### 🌟 class jela::Observer<a id='observer'></a>
 	Represent the (templated) Observer interface. Inheret from this and implement the interface to create an observer.
-	Members:
-	- ### 🌟 virtual void Notify(Args...  args)<a id='notify'></a>
+	- ### 🌟 virtual void jela::Observer::Notify(Args...  args)<a id='notify'></a>
 	In this function, you implement the behaviour that needs to be executed upon notification of the Subject. `Args` is a templated type. With `Args` you can determine which information needs to be passed through. See [Usage Example](#observers-usage-example).
-	- ### 🌟 virtual void OnSubjectDestroy()<a id='onsubjectdestroy'></a>
+	- ### 🌟 virtual void jela::Observer::OnSubjectDestroy(jela::Subject<Args...>* pSubject)<a id='onsubjectdestroy'></a>
 	This function will be executed when the Subject, that has the observer registered, gets destroyed.
 - ### 🌟 class jela::Subject<a id='subject'></a>
 	Represent the templated message/event that notifies all the observers that are registered to it.
-	Members:
-	- ### 🌟 void AddObserver(jela::Observer\<Args... \>* pObserver)<a id='addobserver'></a>
+	- ### 🌟 void jela::Subject::AddObserver(jela::Observer\<Args... \>* pObserver)<a id='addobserver'></a>
 	Registers an Observer to the Subject by keeping a pointer to the object. `Args` is a templated type.
-	- ### 🌟 void RemoveObserver(jela::Observer\<Args... \>* pObserver)<a id='removeobserver'></a>
+	- ### 🌟 void jela::Subject::RemoveObserver(jela::Observer\<Args... \>* pObserver)<a id='removeobserver'></a>
 	Removes the registered Observer from the Subject by removing the pointer to the object. `Args` is a templated type.
-	- ### 🌟 void NotifyObservers(Args...  args)<a id='notifyobservers'></a>
+	- ### 🌟 void jela::Subject::NotifyObservers(Args...  args)<a id='notifyobservers'></a>
 	Notifies all the Observers that are registered to the Subject. Information is passed through the arguments of the function.
 - ### 🌟 Usage Example<a id='observers-usage-example'></a>
 This is a generic usage example to showcase how to use the Observer's and Subject's functionality. You can paste this code in a new project to test for yourself (make sure to add the Observer.h file).
