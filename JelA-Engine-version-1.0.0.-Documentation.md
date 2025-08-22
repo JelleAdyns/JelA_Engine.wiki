@@ -1,6 +1,5 @@
 <img alt="JelA_Engine_Logo" src="https://github.com/user-attachments/assets/69ce6adf-7d44-4c5c-ad3d-4add7102cc32" />
 
-
 ### First official version of the JelA Engine is out now! 
 You can find the documentation below. In case of experiencing any issues or wanting to provide genuine feedback, you can send an e-mail to [jelle.adyns@gmail.com](mailto:jelle.adyns@gmail.com) or use the Github 'Issues' tab.
 
@@ -198,26 +197,26 @@ You can find the documentation below. In case of experiencing any issues or want
 
 - 12.0 [Utils](#utils)
 	- [enum class jela::utils::Intersections](#Intersections)
-	- [float Distance(const jela::Point2f& p1, const jela::Point2f& p2)](#distance)
-	- [bool IsPointInRect(const jela::Point2f& p, const jela::Rectf& r)](#ispointinrect)
-	- [bool IsPointInCircle(const jela::Point2f& p, const jela::Circlef& c)](#ispointincircle)
-	- [bool IsPointInEllipse(const jela::Point2f& p, const jela::Ellipsef& e)](#ispointinellipse)
-	- [bool IsOverlapping(const jela::Point2f& point1, const jela::Point2f& point2, const jela::Circlef& c)](#isoverlapping-linecircle)
-	- [bool IsOverlapping(const jela::Point2f& point1, const jela::Point2f& point2, const jela::Ellipsef& e)](#isoverlapping-lineellipse)
-	- [bool IsOverlapping(const jela::Point2f& point1, const jela::Point2f& point2, const jela::Rectf& r)](#isoverlapping-linerect)
-	- [bool IsOverlapping(const jela::Rectf& r1, const jela::Rectf& r2)](#isoverlapping-rectrect)
-	- [bool IsOverlapping(const jela::Rectf& r, const jela::Circlef& c)](#isoverlapping-rectcircle)
-	- [bool IsOverlapping(const jela::Circlef& c1, const jela::Circlef& c2)](#isoverlapping-circlecircle)
-	- [jela::Point2f ClosestPointOnLine(const jela::Point2f& point, const jela::Point2f& linePointA, const jela::Point2f& linePointB)](#closestpointonline)
-	- [float DistPointLineSegment(const jela::Point2f& point, const jela::Point2f& linePointA, const jela::Point2f& linePointB)](#distpointlinesegment)
-	- [bool IsPointOnLineSegment(const jela::Point2f& point, const jela::Point2f& linePointA, const jela::Point2f& linePointB, float epsilon = FLT_EPSILON)](#ispointonlinesegment)
-	- [jela::utils::Intersections IntersectEllipse(const jela::Ellipsef& e, const jela::Vector2f& line, const jela::Point2f& origin, std::pair\<jela::Point2f, jela::Point2f\>& intersections)](#intersectellipse)
-	- [jela::utils::Intersections IntersectEllipseLineSegment(const jela::Ellipsef& e, const jela::Point2f& point1, const jela::Point2f& point2, std::pair\<jela::Point2f, jela::Point2f\>& intersections)](#intersectellipselinesegment)
-	- [jela::utils::Intersections IntersectCircle(const jela::Circlef& circle, const jela::Vector2f& line, const jela::Point2f& origin, std::pair\<jela::Point2f, jela::Point2f\>& intersections)](#intersectcircle)
-	- [jela::utils::Intersections IntersectCircleLineSegment(const jela::Circlef& circle, const jela::Point2f& point1, const jela::Point2f& point2, std::pair\<jela::Point2f, jela::Point2f\>& intersections)](#intersectcirclelinesegments)
-	- [bool IntersectLines(const jela::Vector2f& l1, const jela::Point2f& origin1, const jela::Vector2f& l2, const jela::Point2f& origin2)](#intersectlines-vectors)
-	- [bool IntersectLineSegments(const jela::Point2f& p1, const jela::Point2f& p2, const jela::Point2f& q1, const jela::Point2f& q2, float& line1Interpolation, float& line2Interpolation)](#intersectlinesegments)
-	- [jela::utils::Intersections IntersectRectLine(const jela::Rectf& r, const jela::Point2f& p1, const jela::Point2f& p2, std::pair\<jela::Point2f, jela::Point2f\>& intersections)](#intersectrectline)
+	- [float jela::utils::Distance(const jela::Point2f& p1, const jela::Point2f& p2)](#distance)
+	- [bool jela::utils::IsPointInRect(const jela::Point2f& p, const jela::Rectf& r)](#ispointinrect)
+	- [bool jela::utils::IsPointInCircle(const jela::Point2f& p, const jela::Circlef& c)](#ispointincircle)
+	- [bool jela::utils::IsPointInEllipse(const jela::Point2f& p, const jela::Ellipsef& e)](#ispointinellipse)
+	- [bool jela::utils::IsOverlapping(const jela::Point2f& point1, const jela::Point2f& point2, const jela::Circlef& c)](#isoverlapping-linecircle)
+	- [bool jela::utils::IsOverlapping(const jela::Point2f& point1, const jela::Point2f& point2, const jela::Ellipsef& e)](#isoverlapping-lineellipse)
+	- [bool jela::utils::IsOverlapping(const jela::Point2f& point1, const jela::Point2f& point2, const jela::Rectf& r)](#isoverlapping-linerect)
+	- [bool jela::utils::IsOverlapping(const jela::Rectf& r1, const jela::Rectf& r2)](#isoverlapping-rectrect)
+	- [bool jela::utils::IsOverlapping(const jela::Rectf& r, const jela::Circlef& c)](#isoverlapping-rectcircle)
+	- [bool jela::utils::IsOverlapping(const jela::Circlef& c1, const jela::Circlef& c2)](#isoverlapping-circlecircle)
+	- [jela::Point2f jela::utils::ClosestPointOnLine(const jela::Point2f& point, const jela::Point2f& linePointA, const jela::Point2f& linePointB)](#closestpointonline)
+	- [float jela::utils::DistPointLineSegment(const jela::Point2f& point, const jela::Point2f& linePointA, const jela::Point2f& linePointB)](#distpointlinesegment)
+	- [bool jela::utils::IsPointOnLineSegment(const jela::Point2f& point, const jela::Point2f& linePointA, const jela::Point2f& linePointB, float epsilon = FLT_EPSILON)](#ispointonlinesegment)
+	- [jela::utils::Intersections jela::utils::IntersectEllipse(const jela::Ellipsef& e, const jela::Vector2f& line, const jela::Point2f& origin, std::pair\<jela::Point2f, jela::Point2f\>& intersections)](#intersectellipse)
+	- [jela::utils::Intersections jela::utils::IntersectEllipseLineSegment(const jela::Ellipsef& e, const jela::Point2f& point1, const jela::Point2f& point2, std::pair\<jela::Point2f, jela::Point2f\>& intersections)](#intersectellipselinesegment)
+	- [jela::utils::Intersections jela::utils::IntersectCircle(const jela::Circlef& circle, const jela::Vector2f& line, const jela::Point2f& origin, std::pair\<jela::Point2f, jela::Point2f\>& intersections)](#intersectcircle)
+	- [jela::utils::Intersections jela::utils::IntersectCircleLineSegment(const jela::Circlef& circle, const jela::Point2f& point1, const jela::Point2f& point2, std::pair\<jela::Point2f, jela::Point2f\>& intersections)](#intersectcirclelinesegments)
+	- [bool jela::utils::IntersectLines(const jela::Vector2f& l1, const jela::Point2f& origin1, const jela::Vector2f& l2, const jela::Point2f& origin2)](#intersectlines-vectors)
+	- [bool jela::utils::IntersectLineSegments(const jela::Point2f& p1, const jela::Point2f& p2, const jela::Point2f& q1, const jela::Point2f& q2, float& line1Interpolation, float& line2Interpolation)](#intersectlinesegments)
+	- [jela::utils::Intersections jela::utils::IntersectRectLine(const jela::Rectf& r, const jela::Point2f& p1, const jela::Point2f& p2, std::pair\<jela::Point2f, jela::Point2f\>& intersections)](#intersectrectline)
 
 ## 1.0 Setup<a id='setup'></a>
 After dowloading and unzipping the Source Code, you can open the folder with visual studio. This will create the startup CMake project.
@@ -2006,8 +2005,6 @@ Pick Up (Player class).
 Player destroyed (Player class).
 ```
 ## 12.0 Utils<a id='utils'></a>
-> [!NOTE]
-> All functonality is part of the `jela::utils` namespace.
 
 - ### 🌟 enum class jela::utils::Intersections<a id='Intersections'></a>
 When a line intersects certain shapes, it can result in a view different ways in terms of intersections. A line can have 2, 1 or 0 intersections with most shapes. This enum class is used in some of the utils functions.
@@ -2019,7 +2016,7 @@ enum class Intersections
     None
 };
 ```
-- ### 🌟 float Distance(const jela::Point2f& p1, const jela::Point2f& p2)<a id='distance'></a>
+- ### 🌟 float jela::utils::Distance(const jela::Point2f& p1, const jela::Point2f& p2)<a id='distance'></a>
 ```C++
 // All overloads
 float jela::utils::Distance(float x1, float y1, float x2, float y2);
@@ -2029,36 +2026,36 @@ Returns the distance between the two specified points.
 > [!NOTE]
 > This function uses `sqrtf()` inside, which can be heavy in extreme cases.
 
-- ### 🌟 bool IsPointInRect(const jela::Point2f& p, const jela::Rectf& r)<a id='ispointinrect'></a>
+- ### 🌟 bool jela::utils::IsPointInRect(const jela::Point2f& p, const jela::Rectf& r)<a id='ispointinrect'></a>
 Returns whether the specified point lies within or on the boundaries of the specified rectangle. 
 
-- ### 🌟 bool IsPointInCircle(const jela::Point2f& p, const jela::Circlef& c)<a id='ispointincircle'></a>
+- ### 🌟 bool jela::utils::IsPointInCircle(const jela::Point2f& p, const jela::Circlef& c)<a id='ispointincircle'></a>
 Returns whether the specified point lies within or on the boundaries of the specified circle. 
 
-- ### 🌟 bool IsPointInEllipse(const jela::Point2f& p, const jela::Ellipsef& e)<a id='ispointinellipse'></a>
+- ### 🌟 bool jela::utils::IsPointInEllipse(const jela::Point2f& p, const jela::Ellipsef& e)<a id='ispointinellipse'></a>
 Returns whether the specified point lies within the boundaries of the specified Ellipse. 
 
-- ### 🌟 bool IsOverlapping(const jela::Point2f& point1, const jela::Point2f& point2, const jela::Circlef& c)<a id='isoverlapping-linecircle'></a>
+- ### 🌟 bool jela::utils::IsOverlapping(const jela::Point2f& point1, const jela::Point2f& point2, const jela::Circlef& c)<a id='isoverlapping-linecircle'></a>
 Returns whether the line segment, made from the two specified points, overlaps the area of the specified circle.
 
-- ### 🌟 bool IsOverlapping(const jela::Point2f& point1, const jela::Point2f& point2, const jela::Ellipsef& e)<a id='isoverlapping-lineellipse'></a>
+- ### 🌟 bool jela::utils::IsOverlapping(const jela::Point2f& point1, const jela::Point2f& point2, const jela::Ellipsef& e)<a id='isoverlapping-lineellipse'></a>
 Returns whether the line segment, made from the two specified points, overlaps the area of the specified ellipse.
 > [!NOTE]
 > This function uses `sqrtf()` inside, which can be heavy in extreme cases.
 
-- ### 🌟 bool IsOverlapping(const jela::Point2f& point1, const jela::Point2f& point2, const jela::Rectf& r)<a id='isoverlapping-linerect'></a>
+- ### 🌟 bool jela::utils::IsOverlapping(const jela::Point2f& point1, const jela::Point2f& point2, const jela::Rectf& r)<a id='isoverlapping-linerect'></a>
 Returns whether the line segment, made from the two specified points, overlaps the area of the specified rectangle.
 
-- ### 🌟 bool IsOverlapping(const jela::Rectf& r1, const jela::Rectf& r2)<a id='isoverlapping-rectrect'></a>
+- ### 🌟 bool jela::utils::IsOverlapping(const jela::Rectf& r1, const jela::Rectf& r2)<a id='isoverlapping-rectrect'></a>
 Returns whether the two specified rectangles are overlapping eachother.
 
-- ### 🌟 bool IsOverlapping(const jela::Rectf& r, const jela::Circlef& c)<a id='isoverlapping-rectcircle'></a>
+- ### 🌟 bool jela::utils::IsOverlapping(const jela::Rectf& r, const jela::Circlef& c)<a id='isoverlapping-rectcircle'></a>
 Returns whether the specified rectangle is overlapping the specified circle.
 
-- ### 🌟 bool IsOverlapping(const jela::Circlef& c1, const jela::Circlef& c2)<a id='isoverlapping-circlecircle'></a>
+- ### 🌟 bool jela::utils::IsOverlapping(const jela::Circlef& c1, const jela::Circlef& c2)<a id='isoverlapping-circlecircle'></a>
 Returns whether the two specified circles are overlapping eachother.
 
-- ### 🌟 jela::Point2f ClosestPointOnLine(const jela::Point2f& point, const jela::Point2f& linePointA, const jela::Point2f& linePointB)<a id='closestpointonline'></a>
+- ### 🌟 jela::Point2f jela::utils::ClosestPointOnLine(const jela::Point2f& point, const jela::Point2f& linePointA, const jela::Point2f& linePointB)<a id='closestpointonline'></a>
 Returns the closest point on the line segment to the specified point. The line segment is made from the two specified line points. 
 ```C++
 const float pointRadius{ 3.f };
@@ -2077,20 +2074,20 @@ ENGINE.FillCircle(jela::Circlef{ closestPoint, pointRadius });
 ```
 <img width="193" height="136" alt="Screenshot 2025-08-20 221602" src="https://github.com/user-attachments/assets/9bf44e60-7dfa-493e-8ed4-af4225affe61" /> <img width="180" height="132" alt="Screenshot 2025-08-20 221610" src="https://github.com/user-attachments/assets/c758a212-916e-4d47-a8b4-db38725804c8" /> <img width="186" height="141" alt="Screenshot 2025-08-20 221617" src="https://github.com/user-attachments/assets/634c4d5d-55a1-48c7-a430-04d0f40a473a" /> <img width="227" height="133" alt="Screenshot 2025-08-20 221628" src="https://github.com/user-attachments/assets/c21c8632-ed81-45ec-8168-b5c2f051ea78" />
 
-- ### 🌟 float DistPointLineSegment(const jela::Point2f& point, const jela::Point2f& linePointA, const jela::Point2f& linePointB)<a id='distpointlinesegment'></a>
+- ### 🌟 float jela::utils::DistPointLineSegment(const jela::Point2f& point, const jela::Point2f& linePointA, const jela::Point2f& linePointB)<a id='distpointlinesegment'></a>
 Returns the distance from the specified point to the closest point on the line segment, made from the specified line points.
 
 > [!NOTE]
 > - This function uses `sqrtf()` inside, which can be heavy in extreme cases.
 > - Also see [`jela::utils::ClosestPointOnLine`](#closestpointonline).
 
-- ### 🌟 bool IsPointOnLineSegment(const jela::Point2f& point, const jela::Point2f& linePointA, const jela::Point2f& linePointB, float epsilon = FLT_EPSILON)<a id='ispointonlinesegment'></a>
+- ### 🌟 bool jela::utils::IsPointOnLineSegment(const jela::Point2f& point, const jela::Point2f& linePointA, const jela::Point2f& linePointB, float epsilon = FLT_EPSILON)<a id='ispointonlinesegment'></a>
 Returns whether the specfied point lies on the line segment, made from the two specified line points.
 Internally, a cross product is performed to determine whether the vectors pointing to the point are parallel (see image). If so, the result is equal to 0. `epsilon` determines a slight margin to account for floating point errors. So instead of checking for 0, we look at the range of [-`epsilon`, +`epsilon`].
 
 <img width="160" height="71" alt="Screenshot 2025-08-20 223109" src="https://github.com/user-attachments/assets/35227b50-cb3a-40d9-b3f8-f4470c776537" />
 
-- ### 🌟 jela::utils::Intersections IntersectEllipse(const jela::Ellipsef& e, const jela::Vector2f& line, const jela::Point2f& origin, std::pair\<jela::Point2f, jela::Point2f\>& intersections)<a id='intersectellipse'></a>
+- ### 🌟 jela::utils::Intersections jela::utils::IntersectEllipse(const jela::Ellipsef& e, const jela::Vector2f& line, const jela::Point2f& origin, std::pair\<jela::Point2f, jela::Point2f\>& intersections)<a id='intersectellipse'></a>
 Returns whether the infinite line, made from the specified vector and origin, intersects the perimeter of the specified ellipse twice, once or zero times. The intersection points will be passed to the `intersections` argument. An invalid intersection point is represented with `FLT_MAX` given to the x and y values.
 
 > [!NOTE]
@@ -2100,7 +2097,7 @@ Here you can see the results displayed. No intersections, one intersection and t
 
 <img width="270" height="121" alt="Screenshot 2025-08-21 122621" src="https://github.com/user-attachments/assets/eec61e64-1e73-47e2-a068-282999b14f01" /> <img width="283" height="119" alt="Screenshot 2025-08-21 122636" src="https://github.com/user-attachments/assets/32089e79-6f2c-4826-a9ea-d0ed36436941" /> <img width="291" height="113" alt="Screenshot 2025-08-21 122646" src="https://github.com/user-attachments/assets/6d457a36-2c19-4986-888e-a0ddadf46ab9" />
 
-- ### 🌟 jela::utils::Intersections IntersectEllipseLineSegment(const jela::Ellipsef& e, const jela::Point2f& point1, const jela::Point2f& point2, std::pair\<jela::Point2f, jela::Point2f\>& intersections)<a id='intersectellipselinesegment'></a>
+- ### 🌟 jela::utils::Intersections jela::utils::IntersectEllipseLineSegment(const jela::Ellipsef& e, const jela::Point2f& point1, const jela::Point2f& point2, std::pair\<jela::Point2f, jela::Point2f\>& intersections)<a id='intersectellipselinesegment'></a>
 Returns whether the line segment, made from the specified line points, intersects the perimeter of the specified ellipse twice, once or zero times. The intersection points will be passed to the `intersections` argument. An invalid intersection point is represented with `FLT_MAX` given to the x and y values.
 
 > [!NOTE]
@@ -2110,7 +2107,7 @@ Here you can see the results displayed. No intersections, one intersection and t
 
 <img width="271" height="150" alt="Screenshot 2025-08-21 124948" src="https://github.com/user-attachments/assets/05bc6cbb-010e-4d05-aa46-72154de1a02f" /> <img width="282" height="161" alt="Screenshot 2025-08-21 124959" src="https://github.com/user-attachments/assets/252097f5-fe9f-4312-8e82-50db8613ec5b" /> <img width="296" height="161" alt="Screenshot 2025-08-21 125017" src="https://github.com/user-attachments/assets/106699f0-ad20-408a-8c91-b1186619f24e" />
 
-- ### 🌟 jela::utils::Intersections IntersectCircle(const jela::Circlef& circle, const jela::Vector2f& line, const jela::Point2f& origin, std::pair\<jela::Point2f, jela::Point2f\>& intersections)<a id='intersectcircle'></a>
+- ### 🌟 jela::utils::Intersections jela::utils::IntersectCircle(const jela::Circlef& circle, const jela::Vector2f& line, const jela::Point2f& origin, std::pair\<jela::Point2f, jela::Point2f\>& intersections)<a id='intersectcircle'></a>
 Returns whether the infinite line, made from the specified vector and origin, intersects the perimeter of the specified circle twice, once or zero times. The intersection points will be passed to the `intersections` argument. An invalid intersection point is represented with `FLT_MAX` given to the x and y values.
 
 > [!NOTE]
@@ -2120,7 +2117,7 @@ Here you can see the results displayed. No intersections, one intersection and t
 
 <img width="194" height="169" alt="Screenshot 2025-08-21 155142" src="https://github.com/user-attachments/assets/a3078644-b345-4c3f-ac40-e85b3016e97b" /> <img width="194" height="173" alt="Screenshot 2025-08-21 155153" src="https://github.com/user-attachments/assets/a4893d8e-5c46-4946-a950-78b8a954d291" /> <img width="210" height="166" alt="Screenshot 2025-08-21 155211" src="https://github.com/user-attachments/assets/b5bdd151-e8c2-4c86-9ade-f990918e9b4e" />
 
-- ### 🌟 jela::utils::Intersections IntersectCircleLineSegment(const jela::Circlef& circle, const jela::Point2f& point1, const jela::Point2f& point2, std::pair\<jela::Point2f, jela::Point2f\>& intersections)<a id='intersectcirclelinesegments'></a>
+- ### 🌟 jela::utils::Intersections jela::utils::IntersectCircleLineSegment(const jela::Circlef& circle, const jela::Point2f& point1, const jela::Point2f& point2, std::pair\<jela::Point2f, jela::Point2f\>& intersections)<a id='intersectcirclelinesegments'></a>
 Returns whether the line segment, made from the specified line points, intersects the perimeter of the specified circle twice, once or zero times. The intersection points will be passed to the `intersections` argument. An invalid intersection point is represented with `FLT_MAX` given to the x and y values.
 
 > [!NOTE]
@@ -2130,10 +2127,10 @@ Here you can see the results displayed. No intersections, one intersection and t
 
 <img width="192" height="168" alt="Screenshot 2025-08-21 155411" src="https://github.com/user-attachments/assets/5166333b-9868-4a25-824d-d7ac66578416" /> <img width="189" height="175" alt="Screenshot 2025-08-21 155426" src="https://github.com/user-attachments/assets/b088a4f6-7000-4bb3-b528-17c71447c6d8" /> <img width="188" height="167" alt="Screenshot 2025-08-21 155437" src="https://github.com/user-attachments/assets/4625842a-4ec8-4e26-a7c2-b9e4755ab429" />
 
-- ### 🌟 bool IntersectLines(const jela::Vector2f& l1, const jela::Point2f& origin1, const jela::Vector2f& l2, const jela::Point2f& origin2)<a id='intersectlines-vectors'></a>
+- ### 🌟 bool jela::utils::IntersectLines(const jela::Vector2f& l1, const jela::Point2f& origin1, const jela::Vector2f& l2, const jela::Point2f& origin2)<a id='intersectlines-vectors'></a>
 Returns whether the two specified infinite lines, made from the specified vector and their respective specified origin, intersect. When they are parallel, but they are overlapping, the function also returns `true`.
 
-- ### 🌟 bool IntersectLineSegments(const jela::Point2f& p1, const jela::Point2f& p2, const jela::Point2f& q1, const jela::Point2f& q2, float& line1Interpolation, float& line2Interpolation)<a id='intersectlinesegments'></a>
+- ### 🌟 bool jela::utils::IntersectLineSegments(const jela::Point2f& p1, const jela::Point2f& p2, const jela::Point2f& q1, const jela::Point2f& q2, float& line1Interpolation, float& line2Interpolation)<a id='intersectlinesegments'></a>
 Returns whether the two specified line segments, made from the specified points, intersect.
 Even if the function returns false, you can still find the intersection point using the received `line1Interpolation` and `line2Interpolation` values. When the lines are parallel and overlap eachother, `line1Interpolation` and `line2Interpolation` equal to 0.
 
@@ -2162,6 +2159,6 @@ Let's change `p2` from `( 870, 420 )` to `( 870, 470 )`:
 
 <img width="143" height="101" alt="Screenshot 2025-08-21 163313" src="https://github.com/user-attachments/assets/f238429a-9ab7-4d4a-8cc5-6f0b1b74c3d9" />
 
-- ### 🌟 jela::utils::Intersections IntersectRectLine(const jela::Rectf& r, const jela::Point2f& p1, const jela::Point2f& p2, std::pair\<jela::Point2f, jela::Point2f\>& intersections)<a id='intersectrectline'></a>
+- ### 🌟 jela::utils::Intersections jela::utils::IntersectRectLine(const jela::Rectf& r, const jela::Point2f& p1, const jela::Point2f& p2, std::pair\<jela::Point2f, jela::Point2f\>& intersections)<a id='intersectrectline'></a>
 Returns whether the line segment, made from the specified line points, intersects the perimeter of the specified rectangle twice, once or zero times. The intersection points will be passed to the `intersections` argument. An invalid intersection point is represented with `FLT_MAX` given to the x and y values.
 When the line lies parallel on one of the sides of the rectangle, `jela::utils::Intersections::None` is returned.
