@@ -164,27 +164,27 @@ You can find the documentation below. In case of experiencing any issues or want
 
 - 10.0 [Input](#input)
 	- 10.1 [Keyboard and Mouse Input](#keyboard-and-mouse-input)
-		- [bool isKeyPressed(int virtualKeycode) const](#iskeypressed)
-		- [bool isKeyboardActive() const](#iskeyboardactive)
+		- [bool jela::Engine::isKeyPressed(int virtualKeycode) const](#iskeypressed)
+		- [bool jela::Engine::isKeyboardActive() const](#iskeyboardactive)
 		- [Enum Class jela::MouseButtons](#mousebuttons)
-		- [void ShowMouse(bool show)](#showmouse)
+		- [void jela::Engine::ShowMouse(bool show)](#showmouse)
 
 	- 10.2 [Controller Input](#controller-input)
 		- [Class jela::Controller](#controller)
 			- [Enum Class jela::Controller::Button](#controllerbutton)
-			- [static int AmountOfConnectedControllers()](#amountofcontrollersconnected)
-		- [void AddController()](#addcontroller)
-		- [void PopController()](#popcontroller)
-		- [void PopAllControllers()](#popallcontrollers)
-		- [bool IsAnyControllerButtonPressed() const](#isanycontrollerbuttonpressed)
-		- [bool ButtonDownThisFrame(jela::Controller::Button button, uint8_t controllerIndex) const](#buttondownthisframe)
-		- [bool ButtonUpThisFrame(jela::Controller::Button button, uint8_t controllerIndex) const](#buttonupthisframe)
-		- [bool ButtonPressed(jela::Controller::Button button, uint8_t controllerIndex)  const](#buttonpressed)
-		- [void VibrateController(int strengthPercentage, uint8_t controllerIndex) const](#vibratecontroller)
-		- [jela::Vector2f GetControllerJoystickValue(bool leftJoystick, uint8_t controllerIndex) const](#getcontrollerjoystickvalue)
-		- [float GetControllerTriggerValue(bool leftTrigger, uint8_t controllerIndex) const](#getcontrollertriggervalue)
-		- [void SetJoystickDeadzone(bool left, int percentage, uint8_t controllerIndex)](#setjoystickdeadzone)
-		- [void SetTriggerDeadzone(bool left, int percentage, uint8_t controllerIndex)](#settriggerdeadzone)
+			- [static int jela::Controller::AmountOfConnectedControllers()](#amountofcontrollersconnected)
+		- [void jela::Engine::AddController()](#addcontroller)
+		- [void jela::Engine::PopController()](#popcontroller)
+		- [void jela::Engine::PopAllControllers()](#popallcontrollers)
+		- [bool jela::Engine::IsAnyControllerButtonPressed() const](#isanycontrollerbuttonpressed)
+		- [bool jela::Engine::ButtonDownThisFrame(jela::Controller::Button button, uint8_t controllerIndex) const](#buttondownthisframe)
+		- [bool jela::Engine::ButtonUpThisFrame(jela::Controller::Button button, uint8_t controllerIndex) const](#buttonupthisframe)
+		- [bool jela::Engine::ButtonPressed(jela::Controller::Button button, uint8_t controllerIndex)  const](#buttonpressed)
+		- [void jela::Engine::VibrateController(int strengthPercentage, uint8_t controllerIndex) const](#vibratecontroller)
+		- [jela::Vector2f jela::Engine::GetControllerJoystickValue(bool leftJoystick, uint8_t controllerIndex) const](#getcontrollerjoystickvalue)
+		- [float jela::Engine::GetControllerTriggerValue(bool leftTrigger, uint8_t controllerIndex) const](#getcontrollertriggervalue)
+		- [void jela::Engine::SetJoystickDeadzone(bool left, int percentage, uint8_t controllerIndex)](#setjoystickdeadzone)
+		- [void jela::Engine::SetTriggerDeadzone(bool left, int percentage, uint8_t controllerIndex)](#settriggerdeadzone)
 
 - 11.0 [Observers](#observers)
 	- [class jela::Observer](#observer)
@@ -1708,12 +1708,9 @@ jela::AudioLocator::RegisterAudioService(std::make_unique<jela::NullAudio>());
 ```
 
 ## 10.0 Input<a id='input'></a>
-> [!NOTE]
-> All functions are accessible through the `ENGINE` object.
-
 ### 10.1 <ins>Keyboard and Mouse Input</ins><a id='keyboard-and-mouse-input'></a>
 <a id='iskeypressed'></a>
-- ### 🌟 bool isKeyPressed(int virtualKeycode) const
+- ### 🌟 bool jela::Engine::isKeyPressed(int virtualKeycode) const
 The function returns `true` when the passed key is currently held down.
 It is recommended to use this function in [`Game::Tick()`](#tick).
 
@@ -1731,7 +1728,7 @@ if(virtualKeycode == VK_MENU)
 ```
 
 <a id='iskeyboardactive'></a>
-- ### 🌟 bool isKeyboardActive() const
+- ### 🌟 bool jela::Engine::isKeyboardActive() const
 The function returns `true` when the last button press was on the keyboard. It returns `false` when the last button press was on a controller.
 Shortly, `true` => keyboard active, `false` => controller active.
 This is handy for when you want to e.g. change UI based on which input type is active, keyboard or controller.
@@ -1770,7 +1767,7 @@ if(collection == buttonsToCheck)
 ```
 
 <a id='showmouse'></a>
-- ### 🌟 void ShowMouse(bool show)
+- ### 🌟 void jela::Engine::ShowMouse(bool show)
 When specifying `false`, the mouse will not be visable within the bounds of the game window. 
 When specifying `true`, the mouse is shown as usual.
 
@@ -1806,33 +1803,33 @@ When specifying `true`, the mouse is shown as usual.
 	<img width="600" height="355" alt="xbox-Controller_layout" src="https://github.com/user-attachments/assets/34b1f8ba-09cb-41db-a613-f1e40f7ac96f" />
 
 
-	- ### 🌟 static int AmountOfConnectedControllers()<a id='amountofconnectedcontrollers'></a>
+	- ### 🌟 static int jela::Controller::AmountOfConnectedControllers()<a id='amountofconnectedcontrollers'></a>
 	This static function returns the number of currently connected controllers.
 	```C++
 	int nrOfConnectedController = jela::Controller::AmountOfConnectedControllers();
 	```
 
 <a id='addcontroller'></a>
-- ### 🌟 void AddController()
+- ### 🌟 void jela::Engine::AddController()
 Adds a `jela::Controller` object to the Controller container. When a `jela::Controller` object gets created, i receives its controller index, based on how many controllers were already created. When the max amount of 4 is already reached, the function will log a warning.
 
 > [!NOTE]
 > Note that, when plugging in a controller, it might take up to 5 seconds before the system recognises and processes your controller.
 
 <a id='popcontroller'></a>
-- ### 🌟 void PopController()
+- ### 🌟 void jela::Engine::PopController()
 Removes and destroys the last added `jela::Controller` from the controller container. So if the max amount of controllers was reached, then the last added controller, thus player 4, will be removed.
 
 <a id='popallcontrollers'></a>
-- ### 🌟 void PopAllControllers()
+- ### 🌟 void jela::Engine::PopAllControllers()
 Removes and destroys all the `jela::Controller` objects.
  
 <a id='isanycontrollerbuttonpressed'></a>
-- ### 🌟 bool IsAnyControllerButtonPressed() const
+- ### 🌟 bool jela::Engine::IsAnyControllerButtonPressed() const
 Returns whether one of the connected controllers has a button pressed, a joystick moved or a trigger used. The function is called right before [`Game::HandleControllerInput()`](#handlecontrollerinput), [`Game::Tick()`](#tick) and [`Game::Draw()`](#draw) are called, to determine whether the keyboard is active or not ([`IsKeyboardActive()`](#iskeyboardactive)). If it returns `true`, the keyboard is not active. This is handy for when you want to e.g. change UI based on which input type is active, keyboard or controller.
 
 <a id='buttondownthisframe'></a>
-- ### 🌟 bool ButtonDownThisFrame(jela::Controller::Button button, uint8_t controllerIndex) const
+- ### 🌟 bool jela::Engine::ButtonDownThisFrame(jela::Controller::Button button, uint8_t controllerIndex) const
 Returns whether the specified `jela::Cotroller::Button` was down this frame on the specified controller. So when the button is held down, the function will return `true` only once, the moment it was pressed.
 `controllerIndex` should range from 0 to 3.
 
@@ -1841,7 +1838,7 @@ It is recommended to use this function in [`Game::HandleControllerInput()`](#han
 > There is nothing stopping you from using it elsewhere, but it is recommended to use it in [`Game::HandleContollerInput()`](#handlecontrollerinput) since this function doesn't get called if the keyboard is active. Secondly, controller behaviour would we less scattered throughout your code base.
 
 <a id='buttonupthisframe'></a>
-- ### 🌟 bool ButtonUpThisFrame(jela::Controller::Button button, uint8_t controllerIndex) const
+- ### 🌟 bool jela::Engine::ButtonUpThisFrame(jela::Controller::Button button, uint8_t controllerIndex) const
 Returns whether the specified `jela::Cotroller::Button` was up this frame on the specified controller. `controllerIndex` should range from 0 to 3.
 
 It is recommended to use this function in [`Game::HandleControllerInput()`](#handlecontrollerinput).
@@ -1849,27 +1846,27 @@ It is recommended to use this function in [`Game::HandleControllerInput()`](#han
 > There is nothing stopping you from using it elsewhere, but it is recommended to use it in [`Game::HandleContollerInput()`](#handlecontrollerinput) since this function doesn't get called if the keyboard is active. Secondly, controller behaviour would we less scattered throughout your code base.
 
 <a id='buttonpressed'></a>
-- ### 🌟 bool ButtonPressed(jela::Controller::Button button, uint8_t controllerIndex)  const
+- ### 🌟 bool jela::Engine::ButtonPressed(jela::Controller::Button button, uint8_t controllerIndex)  const
 Returns whether the specified `jela::Cotroller::Button` is currently held down on the specified controller. `controllerIndex` should range from 0 to 3.
 
 It is recommended to use this function in [`Game::HandleControllerInput()`](#handlecontrollerinput) or [`Game::Tick()`](#tick).
 
 <a id='vibratecontroller'></a>
-- ### 🌟 void VibrateController(int strengthPercentage, uint8_t controllerIndex) const
+- ### 🌟 void jela::Engine::VibrateController(int strengthPercentage, uint8_t controllerIndex) const
 Vibrates both motors of the specified controller based on a strength from 0 to 100.  You can stop the vibration by specifying a strength percentage of 0.
 
 <a id='getcontrollerjoystickvalue'></a>
-- ### 🌟 jela::Vector2f GetControllerJoystickValue(bool leftJoystick, uint8_t controllerIndex) const
+- ### 🌟 jela::Vector2f jela::Engine::GetControllerJoystickValue(bool leftJoystick, uint8_t controllerIndex) const
 Returns a `jela::Vector2f` holding the x and y value of the specified joystick on the specified controller. These values are scaled to a range from 0.f to 1.f.
 When the deadzone has been set via [`jela::Engine::SetJoystickDeadzone()`](#setjoystickdeadzone), the values will stay zero if deadzone has not been crossed. For example: If you have set the deadzone to 30%, the values will equal to 0.0f or range from 0.3f to 1.0f.
 
 <a id='getcontrollertriggervalue'></a>
-- ### 🌟 float GetControllerTriggerValue(bool leftTrigger, uint8_t controllerIndex) const
+- ### 🌟 float jela::Engine::GetControllerTriggerValue(bool leftTrigger, uint8_t controllerIndex) const
 Returns how far the specified trigger is pressed on the specified controller. This value is scaled to a range from 0.f to 1.f.
 When the deadzone has been set via [`jela::Engine::SetTriggerDeadzone()`](#settriggerdeadzone), the values will stay zero if deadzone has not been crossed. For example: If you have set the deadzone to 30%, the values will equal to 0.0f or range from 0.3f to 1.0f.
 
 <a id='setjoystickdeadzone'></a>
-- ### 🌟 void SetJoystickDeadzone(bool left, int percentage, uint8_t controllerIndex)
+- ### 🌟 void jela::Engine::SetJoystickDeadzone(bool left, int percentage, uint8_t controllerIndex)
 Sets the deadzone value of the specified joystick on the specified controller. When specifying the percentage, keep in mind it should range from 0 to 100.
 
 A deadzone specifies a range in which input is not registered. This is useful because it ignores slight movements or imperfections that a joystick or trigger can have when it's not touched.  
@@ -1878,7 +1875,7 @@ A deadzone specifies a range in which input is not registered. This is useful be
 
 
 <a id='settriggerdeadzone'></a>
-- ### 🌟 void SetTriggerDeadzone(bool left, int percentage, uint8_t controllerIndex)
+- ### 🌟 void jela::Engine::SetTriggerDeadzone(bool left, int percentage, uint8_t controllerIndex)
 Sets the deadzone value of the specified trigger on the specified controller. When specifying the percentage, keep in mind it should range from 0 to 100.
 
 A deadzone specifies a range in which input is not registered. This is useful because it ignores slight movements or imperfections that a joystick or trigger can have when it's not touched.  
