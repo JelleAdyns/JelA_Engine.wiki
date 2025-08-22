@@ -1,11 +1,6 @@
-<img alt="JelA_Engine_Logo" src="https://github.com/user-attachments/assets/69ce6adf-7d44-4c5c-ad3d-4add7102cc32" />
+### First official version of the JelA Engine! 
 
-### First official version of the JelA Engine is out now! 
-You can find the documentation below. In case of experiencing any issues or wanting to provide genuine feedback, you can send an e-mail to [jelle.adyns@gmail.com](mailto:jelle.adyns@gmail.com) or use the Github 'Issues' tab.
-
-# Documentation
-
-## Table of Contents
+# Table of Contents
 - 1.0 [Setup](#setup)
 - 2.0 [Mathematical Coordinatesystem](#mathematical-coordinatesystem)
 - 3.0 [Character Sets (Unicode)](#character-sets)
@@ -245,7 +240,7 @@ You can find the documentation below. In case of experiencing any issues or want
 	- [bool jela::utils::IntersectLineSegments(const jela::Point2f& p1, const jela::Point2f& p2, const jela::Point2f& q1, const jela::Point2f& q2, float& line1Interpolation, float& line2Interpolation)](#intersectlinesegments)
 	- [jela::utils::Intersections jela::utils::IntersectRectLine(const jela::Rectf& r, const jela::Point2f& p1, const jela::Point2f& p2, std::pair\<jela::Point2f, jela::Point2f\>& intersections)](#intersectrectline)
 
-## 1.0 Setup<a id='setup'></a>
+# 1.0 Setup<a id='setup'></a>
 After dowloading and unzipping the Source Code, you can open the folder with visual studio. This will create the startup CMake project.
 Here is it's structure:
 
@@ -311,7 +306,7 @@ Root
 > [!IMPORTANT]
 > The Engine is developed in C++ 20. Thus, this is the minimum C++ version your project can be set in.
 
-## 2.0 Mathematical Coordinatesystem<a id='mathematical-coordinatesystem'></a>
+# 2.0 Mathematical Coordinatesystem<a id='mathematical-coordinatesystem'></a>
 In the CMakeList.txt file in the Game folder you can define MATHEMATICAL_COORDINATESYSTEM. Upon download, the define is **already specified**. When defined, the Rectf struct turns its 'top' field into 'bottom' and all drawings and coordinate features of the engine are calculated from the bottom-left.
 
 <img width="198" height="166" alt="DefaultCoordinatesytem" src="https://github.com/user-attachments/assets/ef3f2ca9-fa07-4b21-9cd6-500499c48ba3" />
@@ -363,7 +358,7 @@ No matter what coordinatesystem you choose, you'll be working in a left-handed c
 > [!WARNING]
 > Choose which Coordinatesystem you want to use BEFORE production starts. Switching the coordinatesystem during development is not recommended.
 
-## 3.0 Character Sets (Unicode)<a id='character-sets'></a>
+# 3.0 Character Sets (Unicode)<a id='character-sets'></a>
 The engine makes use of Unicode, which uses wide characters  as opposed to the single-byte ASCII characters. It is highly recommended to use the tchar defines and `_T("JelA_Engine")` throughout your project to obtain a higher flexibility. Doing this ensures you can switch character sets during development (although in most cases this doesn't happen).
 
 ```C++
@@ -419,7 +414,7 @@ The engine makes use of Unicode, which uses wide characters  as opposed to the s
 > [!TIP]
 > If you are not familiar with Unicode or characters sets, I recommend [How Unicode Works](https://deliciousbrains.com/how-unicode-works/) as it explains the difference between single-byte ASCII and Unicode, why we use Unicode and how it works.
 > Additionally, [Microsoft - Unicode Programming](https://learn.microsoft.com/en-us/cpp/text/unicode-programming-summary?view=msvc-170) shows how to use Unicode  in C++.
-## 4.0 Main.cpp<a id='main-cpp'></a>
+# 4.0 Main.cpp<a id='main-cpp'></a>
 When opening the Main.cpp file, you'll notice the external `jela::Engine ENGINE` object. This is the object you will use for the majority of the engines features. Additionally, you can specify the resource path, the windows resolution, the default background color and the game's title in the `jela::Engine::Init()` function. 
 
 ```C++
@@ -465,7 +460,7 @@ Recources
 	-- *.ttf
 ```
 
-## 5.0 Game Class<a id='game-class'></a>
+# 5.0 Game Class<a id='game-class'></a>
 The engine owns and handles an object of the Game class. This class is the start of the update and render loop. You are allowed to extend the class to your liking, but no initial lines of code should be removed.
 Let's go over its member functions:
 
@@ -635,7 +630,7 @@ For a full explanation on how to use Mouse features, refer to [Keyboard and Mous
 > [!CAUTION]
 > Don't perform any main game logic or calculations in the Input functions, since these are being handled in the WIN32 message loop, which runs seperately from the main update loop.
 
-## 6.0 Data Types<a id='data-types'></a>
+# 6.0 Data Types<a id='data-types'></a>
 <a id='point2f'></a>
 - ### 🌟 struct jela::Point2f
 	Constructors:
@@ -1094,8 +1089,8 @@ Represents a circle based on a center point utilising a singular, 360 degrees ra
 	```
 	<img width="245" height="142" alt="Screenshot 2025-08-17 153936" src="https://github.com/user-attachments/assets/b9c3693c-8327-4838-9d94-8b1e8ee1ce35" />
 
-## 7.0 Rendering<a id='rendering'></a>
-### 7.1 <ins>Colors</ins><a id='colors'></a>
+# 7.0 Rendering<a id='rendering'></a>
+## 7.1 Colors<a id='colors'></a>
 <a id='colorref'></a>
 - ### 🌟 COLORREF & RGB()
 `COLORREF` is a WIN32 typedefine for `WORD`. It stores R, G, and B values from 0 to 255 inside this `WORD` by bitshifting the channels by a multiple of 8 bits.
@@ -1133,9 +1128,7 @@ Sets the background color to the specified color. This function is allowed to be
 > [!NOTE]
 > It is not necessary to call the function at the beginning of [`Game::Draw()`](#draw) to clear the screen. This already happens internally.
 
----
-
-### 7.2 <ins>Drawing</ins><a id='drawing'></a>
+## 7.2 Drawing<a id='drawing'></a>
 
 > [!WARNING]
 > - All of the following functions should be used in [`Game::Draw()`](#draw).
@@ -1488,9 +1481,7 @@ ENGINE.FillCircle(jela::Circlef{ 30.f, 30.f, 15 });
 ```
 <img width="112" height="83" alt="Screenshot 2025-07-27 224047" src="https://github.com/user-attachments/assets/70d8d44f-b212-44cb-a1d2-910712066c62" />
 
----
-
-### 7.3 <ins>Transformations</ins><a id='transformations'></a>
+## 7.3 Transformations<a id='transformations'></a>
 <a id='pushtransform'></a>
 - ### 🌟 void jela::Engine::PushTransform()
 Starts a new transformation by pushing a new matrix to the stack. All transformation functions that are called after PushTransform, will be part of one matrix. To end a transformation, call [`jela::Engine::PopTransform()`](#poptransform).
@@ -1606,13 +1597,46 @@ void Game::Draw()
 > <img width="292" height="197" alt="Screenshot 2025-07-28 222443" src="https://github.com/user-attachments/assets/4e365cf4-a534-49d5-a298-e71791f78787" />
 
 
+# 8.0 Resources<a id='resources'></a>
+## 8.1 Textures<a id='textures'></a>
+		- [class jela::Texture](#texture)
+			- [float jela::Texture::GetWidth() const](#texture-getwidth)
+			- [float jela::Texture::GetHeight() const](#texture-getheight)
 
-## 8.0 Resources<a id='resources'></a>
-### 8.1 <ins>Textures</ins><a id='textures'></a>
-### 8.2 <ins>Fonts</ins><a id='fonts'></a>
-### 8.3 <ins>Application Icon</ins><a id='application'></a>
-## 9.0 Audio<a id='audio'></a>
-### 9.1 <ins>Audio Locator</ins><a id='audio-locator'></a>
+## 8.2 Fonts<a id='fonts'></a>
+		- [class jela::Font](#font)
+			- [std::wstring jela::Texture::GetFontName() const](#font-getfontname)
+
+		- [class jela::TextFormat](#textformat)
+			- [Enum Class jela::TextFormat::Horallignment](#horallignment)
+			- [Enum Class jela::TextFormat::Vertallignment](#vertAllignment)
+			- [float jela::TextFormat::GetFontSize() const](#getfontsize)
+
+		- [void jela::Engine::SetFont(const jela::Font* const pFont)](#setfont)
+		- [void jela::Engine::SetTextFormat(jela::TextFormat* const pTextFormat)](#settextformat)
+
+## 8.3 Application Icon<a id='application'></a>
+
+## 8.4 Resource Manager<a id='resource-manager'></a>
+		- [struct jela::ReferencePtr](#referenceptr)
+		- [class jela::ResourceManager](#resourcemanager)
+			- [void jela::ResourceManager::GetTexture(const tstring& file, jela::ReferencePtr\<jela::Texture\>& pointerToAssignTo)](#gettexture)
+			- [void jela::ResourceManager::RemoveTexture(const tstring& file)](#removetexture)
+			- [void jela::ResourceManager::RemoveAllTextures()](#removealltextures)
+			- [void jela::ResourceManager::GetFont(const tstring& fontName, jela::ReferencePtr\<jela::Font\>& pointerToAssignTo, bool fromFile = false)](#getfont)
+			- [void jela::ResourceManager::RemoveFont(const tstring& fontName)](#removefont)
+			- [void jela::ResourceManager::RemoveAllFonts()](#removeallfonts)
+			- [const tstring& jela::ResourceManager::GetDataPath() const](#getdatapath)
+			- [const jela::Font* const jela::ResourceManager::GetCurrentFont() const](#getcurrentfont)
+			- [const jela::TextFormat* const jela::ResourceManager::GetCurrentTextFormat() const](#getcurrenttextformat)
+			- [void jela::ResourceManager::SetDataPath(const tstring& newPath)](#setdatapath)
+			- [void jela::ResourceManager::SetCurrentFont(const jela::Font* const pFont)](#setcurrentfont)
+			- [void jela::ResourceManager::SetCurrentTextFormat(jela::TextFormat* const pTextFormat)](#setcurrenttextformat)
+
+		- [jela::Engine::ResourceMngr()](#resourcemngr)
+
+# 9.0 Audio<a id='audio'></a>
+## 9.1 Audio Locator<a id='audio-locator'></a>
 - ### 🌟 class jela::AudioLocator<a id='audiolocator'></a>
 	Use the Audio Locator to register an [Audio Service](#audio-services) to you're liking and to access the registered Audio Service.
 	
@@ -1637,7 +1661,7 @@ void Game::Draw()
 	// Or
 	jela::AudioLocator::RegisterAudioService(std::make_unique<jela::NullAudio>());
 	```
-### 9.2 <ins>Audio Services</ins><a id='audio-services'></a>
+## 9.2 Audio Services<a id='audio-services'></a>
 - ### 🌟 jela::SoundID<a id='soundid'></a>
 `jela::SoundID` is another typename for an `unsigned int`. Audio Services use this in their functions. When you want to use names for your sounds/music in an enum class, `jela::SoundID` can be used as the underlying type for some added readability.
 ```C++
@@ -1733,8 +1757,8 @@ jela::AudioLocator::RegisterAudioService(nullptr);
 jela::AudioLocator::RegisterAudioService(std::make_unique<jela::NullAudio>());
 ```
 
-## 10.0 Input<a id='input'></a>
-### 10.1 <ins>Keyboard and Mouse Input</ins><a id='keyboard-and-mouse-input'></a>
+# 10.0 Input<a id='input'></a>
+## 10.1 Keyboard and Mouse Input<a id='keyboard-and-mouse-input'></a>
 <a id='iskeypressed'></a>
 - ### 🌟 bool jela::Engine::isKeyPressed(int virtualKeycode) const
 The function returns `true` when the passed key is currently held down.
@@ -1798,7 +1822,7 @@ When specifying `false`, the mouse will not be visable within the bounds of the 
 When specifying `true`, the mouse is shown as usual.
 
 ---
-### 10.2 <ins>Controller Input</ins><a id='controller-input'></a>
+## 10.2 Controller Input<a id='controller-input'></a>
 <a id='controller'></a>
 - ### 🌟 Class jela::Controller
 	The JelA Engine has Controller support implementend for XBox controllers. Most Controller functionality is available via the `ENGINE` object. Each controller has its own controller index which represents the players. Index 0 is player 1, index 1 is player 2 and so on. You can plug in up to 4 different controllers. 
@@ -1906,7 +1930,7 @@ Sets the deadzone value of the specified trigger on the specified controller. Wh
 
 A deadzone specifies a range in which input is not registered. This is useful because it ignores slight movements or imperfections that a joystick or trigger can have when it's not touched.  
 
-## 11.0 Observers<a id='observers'></a>
+# 11.0 Observers<a id='observers'></a>
 The Observer pattern is a way of sending messages to a certain object in a non-coupled manner.
 Some object has a subject that notifies all objects, implementing the observer interface, that are registered to it.
 - ### 🌟 class jela::Observer<a id='observer'></a>
@@ -2031,7 +2055,7 @@ Hud destructor end (HUD class).
 Pick Up (Player class).
 Player destroyed (Player class).
 ```
-## 12.0 Utils<a id='utils'></a>
+# 12.0 Utils<a id='utils'></a>
 
 - ### 🌟 enum class jela::utils::Intersections<a id='Intersections'></a>
 When a line intersects certain shapes, it can result in a view different ways in terms of intersections. A line can have 2, 1 or 0 intersections with most shapes. This enum class is used in some of the utils functions.
