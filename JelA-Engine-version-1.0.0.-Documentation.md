@@ -123,15 +123,39 @@ You can find the documentation below. In case of experiencing any issues or want
 - 8.0 [Resources](#resources)
 	- 8.1 [Textures](#textures)
 		- [class jela::Texture](#texture)
+			- [float jela::Texture::GetWidth() const](#texture-getwidth)
+			- [float jela::Texture::GetHeight() const](#texture-getheight)
+
 	- 8.2 [Fonts](#fonts)
 		- [class jela::Font](#font)
+			- [std::wstring jela::Texture::GetFontName() const](#font-getfontname)
+
 		- [class jela::TextFormat](#textformat)
+			- [Enum Class jela::TextFormat::Horallignment](#horallignment)
+			- [Enum Class jela::TextFormat::Vertallignment](#vertAllignment)
+			- [float jela::TextFormat::GetFontSize() const](#getfontsize)
+
 		- [void jela::Engine::SetFont(const jela::Font* const pFont)](#setfont)
 		- [void jela::Engine::SetTextFormat(jela::TextFormat* const pTextFormat)](#settextformat)
+
 	- 8.3 [Application Icon](#application-icon)
+
 	- 8.4 [Resource Manager](#resource-manager)
 		- [struct jela::ReferencePtr](#referenceptr)
 		- [class jela::ResourceManager](#resourcemanager)
+			- [void jela::ResourceManager::GetTexture(const tstring& file, jela::ReferencePtr\<jela::Texture\>& pointerToAssignTo)](#gettexture)
+			- [void jela::ResourceManager::RemoveTexture(const tstring& file)](#removetexture)
+			- [void jela::ResourceManager::RemoveAllTextures()](#removealltextures)
+			- [void jela::ResourceManager::GetFont(const tstring& fontName, jela::ReferencePtr\<jela::Font\>& pointerToAssignTo, bool fromFile = false)](#getfont)
+			- [void jela::ResourceManager::RemoveFont(const tstring& fontName)](#removefont)
+			- [void jela::ResourceManager::RemoveAllFonts()](#removeallfonts)
+			- [const tstring& jela::ResourceManager::GetDataPath() const](#getdatapath)
+			- [const jela::Font* const jela::ResourceManager::GetCurrentFont() const](#getcurrentfont)
+			- [const jela::TextFormat* const jela::ResourceManager::GetCurrentTextFormat() const](#getcurrenttextformat)
+			- [void jela::ResourceManager::SetDataPath(const tstring& newPath)](#setdatapath)
+			- [void jela::ResourceManager::SetCurrentFont(const jela::Font* const pFont)](#setcurrentfont)
+			- [void jela::ResourceManager::SetCurrentTextFormat(jela::TextFormat* const pTextFormat)](#setcurrenttextformat)
+
 		- [jela::Engine::ResourceMngr()](#resourcemngr)
 
 - 9.0 [Audio](#audio)
@@ -158,6 +182,7 @@ You can find the documentation below. In case of experiencing any issues or want
 			- [virtual void jela::Audio::ResumeAllSounds() const override](#resumeallsounds)
 			- [virtual void jela::Audio::StopSound(jela::SoundID id) const override](#stopsound)
 			- [virtual void jela::Audio::StopAllSounds() const override](#stopallsounds)
+
  		- [class jela::LogAudio](#logaudio-service)
 		- [class jela::NullAudio](#nullaudio-service)
 
@@ -189,10 +214,12 @@ You can find the documentation below. In case of experiencing any issues or want
 	- [class jela::Observer](#observer)
 		- [virtual void jela::Observer::Notify(Args...  args)](#notify)
 		- [virtual void jela::Observer::OnSubjectDestroy(jela::Subject<Args...>* pSubject)](#onsubjectdestroy)
+
 	- [class jela::Subject](#subject)
 		- [void jela::Subject::AddObserver(jela::Observer\<Args... \>* pObserver)](#addobserver)
 		- [void jela::Subject::RemoveObserver(jela::Observer\<Args... \>* pObserver)](#removeobserver)
 		- [void jela::Subject::NotifyObservers(Args...  args)](#notifyobservers)
+
 	- [Usage Example](#observers-usage-example)
 
 - 12.0 [Utils](#utils)
