@@ -1597,19 +1597,61 @@ void Game::Draw()
 # 8.0 Resources<a id='resources'></a>
 ## 8.1 Textures<a id='textures'></a>
 - ### 🌟 class jela::Texture<a id='texture'></a>
+	Constructors:
+	```C++
+	explicit jela::Texture::Texture(const tstring& filename);
+	```
+	Represents an image by parsing a file (PNG's or JPG's).
+	When using the constructor, it will look for the texture file in the program's specied Resources folder (see [`Main.cpp`](#main-cpp)) and parse it.
 	- ### 🌟 float jela::Texture::GetWidth() const<a id='texture-getwidth'></a>
+	Returns the total width (amount of pixels) of the texture.
 	- ### 🌟 float jela::Texture::GetHeight() const<a id='texture-getheight'></a>
+	Returns the total height (amount of pixels) of the texture.
 
 ## 8.2 Fonts<a id='fonts'></a>
 - ### 🌟 class jela::Font<a id='font'></a>
+	Constructors:
+	```C++
+	explicit jela::Font::Font(const tstring& fontname, bool fromFile = false);
+	```
+	Represents an image by parsing a file (OTF's or TTF's).
+	Using the contructor, if `fromfile` is `false`, it will look for the specified font in the installed fonts on your device, e.g. Verdana (you can find them in the `C:\Windows\Fonts` directory). If `true`, it will look for the font file in the program's specied Resources folder (see [`Main.cpp`](#main-cpp)) and parse it.
 	- ### 🌟 std::wstring jela::Texture::GetFontName() const<a id='font-getfontname'></a>
-
+	Returns the name of the font file as a wide-character string.
+	
 - ### 🌟 class jela::TextFormat<a id='textformat'></a>
+	Constructors:
+	```C++
+	explicit jela::TextFormat::TextFormat(float fontSize, bool bold, bool italic, jela::TextFormat::HorAllignment horAllign, jela::TextFormat::VertAllignment vertAllign);
+	```
+	Represents the format in which a string needs the be rendered.
+	`fontSize` specifies height, in pixels, of a standards character glyph. You can specify if a string needs to be rendered bold and/or italic. You can also specify it's horizontal and vertical allignment relative to the rectangel which the string is rendered in (see [`DrawString()`](#drawstring)).
 	- ### 🌟 Enum Class jela::TextFormat::Horallignment<a id='horallignment'></a>
+	Represents the horizontal allignment for the text format when drawing a string. `Left`, `Center` and `Right` will render the string respectively. `Justified` will try to spread the words accross the horizontal axis. 
+	```C++
+	enum class HorAllignment
+	{
+		Left,
+		Center,
+		Right,
+		Justified
+        };
+	```
 	- ### 🌟 Enum Class jela::TextFormat::Vertallignment<a id='vertAllignment'></a>
+	Represents the Vertical allignment for the text format when drawing a string. `Top`, `Center` and `Bottom` will render the string respectively.
+	```C++
+	enum class VertAllignment
+	{
+		Top,
+		Center,
+		Bottom,
+	};
+	```
 	- ### 🌟 float jela::TextFormat::GetFontSize() const<a id='getfontsize'></a>
+	Returns the font size used in the text format, which is equal to the height, in pixels, of a standard character glyph.
 
 - ### 🌟 void jela::Engine::SetFont(const jela::Font* const pFont)<a id='setfont'></a>
+
 - ### 🌟 void jela::Engine::SetTextFormat(jela::TextFormat* const pTextFormat)<a id='settextformat'></a>
 
 ## 8.3 Application Icon<a id='application'></a>
