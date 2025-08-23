@@ -1948,7 +1948,6 @@ if(collection == buttonsToCheck)
 When specifying `false`, the mouse will not be visable within the bounds of the game window. 
 When specifying `true`, the mouse is shown as usual.
 
----
 ## 10.2 Controller Input<a id='controller-input'></a>
 <a id='controller'></a>
 - ### 🌟 Class jela::Controller
