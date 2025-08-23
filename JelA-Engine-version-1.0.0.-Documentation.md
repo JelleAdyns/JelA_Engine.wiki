@@ -2359,6 +2359,8 @@ When the line lies parallel on one of the sides of the rectangle, `jela::utils::
 - ### 🌟 void jela::Engine::UseSystemFramerate(bool enable)<a id='usesystemframerate'></a>
 When `true` is passed, the framerate will be set to the system's framerate. If `false` is passed the program will use the by you specified framerate (given through [`jela::Engine::SetFramerate()`](#setframerate)).
 - ### 🌟 void jela::Engine::SetTitle(const tstring& newTitle)<a id='settitle'></a>
+Sets the window title. The title is visible at the top of the windowed screen.
+
 ```C++
 void Game::Initialize()
 {
@@ -2367,7 +2369,6 @@ void Game::Initialize()
 ```
 <img width="311" height="101" alt="Screenshot 2025-08-23 142700" src="https://github.com/user-attachments/assets/a9684e8a-41d0-4569-9cb4-e5cdcf58033e" />
 
-Sets the window title. The title is visible at the top of the windowed screen.
 - ### 🌟 void jela::Engine::SetWindowDimensions(int width, int height, bool refreshWindowPos = true)<a id='setwindowdimensions'></a>
 Sets the window width and height in pixels. `refreshWindowPos` determines if the windowposition should be recalculated to visualize the window in the middle of the screen.
 
@@ -2382,6 +2383,7 @@ Returns the game window origin and size as a `jela::Rectf`.
 
 - ### 🌟 float jela::Engine::GetWindowScale() const<a id='getwindowscale'></a>
 Returns the used window scale. See [`jela::Engine::SetWindowScale()`](#setwindowscale).
+
 - ### 🌟 float jela::Engine::GetDeltaTime() const<a id='getdeltatime'></a>
 Returns the time between the current frame and the previous frame. Use this to calculate e.g. velocities in [`Game::Tick()`](#tick).
 
