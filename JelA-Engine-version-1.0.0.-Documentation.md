@@ -239,15 +239,15 @@
 	- [jela::utils::Intersections jela::utils::IntersectRectLine(const jela::Rectf& r, const jela::Point2f& p1, const jela::Point2f& p2, std::pair\<jela::Point2f, jela::Point2f\>& intersections)](#intersectrectline)
 
 - 13.0 [Extra](#extra)
-	- [void UseSystemFramerate(bool enable)](#usesystemframerate)
-	- [void SetTitle(const tstring& newTitle)](#settitle)
-	- [void SetWindowDimensions(int width, int height, bool refreshWindowPos = true)](#setwindowdimensions)
-	- [void SetWindowScale(float scale)](#setwindowscale)
-	- [void SetFrameRate(int FPS)](#setframerate)
-	- [jela::Rectf GetWindowRect() const](#getwindowrect)
-	- [float GetWindowScale() const](#getwindowscale)
-	- [float GetDeltaTime() const](#getdeltatime)
-	- [float GetTotalTime() const](#gettotaltime)
+	- [void jela::Engine::UseSystemFramerate(bool enable)](#usesystemframerate)
+	- [void jela::Engine::SetTitle(const tstring& newTitle)](#settitle)
+	- [void jela::Engine::SetWindowDimensions(int width, int height, bool refreshWindowPos = true)](#setwindowdimensions)
+	- [void jela::Engine::SetWindowScale(float scale)](#setwindowscale)
+	- [void jela::Engine::SetFrameRate(int FPS)](#setframerate)
+	- [jela::Rectf jela::Engine::GetWindowRect() const](#getwindowrect)
+	- [float jela::Engine::GetWindowScale() const](#getwindowscale)
+	- [float jela::Engine::GetDeltaTime() const](#getdeltatime)
+	- [float jela::Engine::GetTotalTime() const](#gettotaltime)
 
 # 1.0 Setup<a id='setup'></a>
 After dowloading and unzipping the Source Code, you can open the folder with visual studio. This will create the startup CMake project.
@@ -2354,3 +2354,36 @@ Let's change `p2` from `( 870, 420 )` to `( 870, 470 )`:
 - ### 🌟 jela::utils::Intersections jela::utils::IntersectRectLine(const jela::Rectf& r, const jela::Point2f& p1, const jela::Point2f& p2, std::pair\<jela::Point2f, jela::Point2f\>& intersections)<a id='intersectrectline'></a>
 Returns whether the line segment, made from the specified line points, intersects the perimeter of the specified rectangle twice, once or zero times. The intersection points will be passed to the `intersections` argument. An invalid intersection point is represented with `FLT_MAX` given to the x and y values.
 When the line lies parallel on one of the sides of the rectangle, `jela::utils::Intersections::None` is returned.
+
+- # 13.0 Extra<a id='extra'></a>
+- ### 🌟 void jela::Engine::UseSystemFramerate(bool enable)<a id='usesystemframerate'></a>
+When `true` is passed, the framerate will be set to the system's framerate. If `false` is passed the program will use the by you specified framerate (given through [`jela::Engine::SetFramerate()`](#setframerate)).
+- ### 🌟 void jela::Engine::SetTitle(const tstring& newTitle)<a id='settitle'></a>
+```C++
+void Game::Initialize()
+{
+	ENGINE.SetTitle(_T("My own very fun and awesome title!"));
+}
+```
+<img width="311" height="101" alt="Screenshot 2025-08-23 142700" src="https://github.com/user-attachments/assets/a9684e8a-41d0-4569-9cb4-e5cdcf58033e" />
+
+Sets the window title. The title is visible at the top of the windowed screen.
+- ### 🌟 void jela::Engine::SetWindowDimensions(int width, int height, bool refreshWindowPos = true)<a id='setwindowdimensions'></a>
+Sets the window width and height in pixels. `refreshWindowPos` determines if the windowposition should be recalculated to visualize the window in the middle of the screen.
+
+- ### 🌟 void jela::Engine::SetWindowScale(float scale)<a id='setwindowscale'></a>
+Sets the scale by which the window will be scaled. This has no effect on the internal window size. It's purely visual.
+
+- ### 🌟 void jela::Engine::SetFrameRate(int FPS)<a id='setframerate'></a>
+Sets the framerate of the update loop. This framerate will NOT be used if you passed `true` to the [`jela::Engine::UseSytemFramerate()`](#usesystemframerate) function.
+
+- ### 🌟 jela::Rectf jela::Engine::GetWindowRect() const<a id='getwindowrect'></a>
+Returns the game window origin and size as a `jela::Rectf`.
+
+- ### 🌟 float jela::Engine::GetWindowScale() const<a id='getwindowscale'></a>
+Returns the used window scale. See [`jela::Engine::SetWindowScale()`](#setwindowscale).
+- ### 🌟 float jela::Engine::GetDeltaTime() const<a id='getdeltatime'></a>
+Returns the time between the current frame and the previous frame. Use this to calculate e.g. velocities in [`Game::Tick()`](#tick).
+
+- ### 🌟 float jela::Engine::GetTotalTime() const<a id='gettotaltime'></a>
+Returns the total time since the start from the update loop.
