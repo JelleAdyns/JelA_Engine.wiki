@@ -130,6 +130,7 @@
 
 		- [void jela::Engine::SetFont(const jela::Font* const pFont)](#setfont)
 		- [void jela::Engine::SetTextFormat(jela::TextFormat* const pTextFormat)](#settextformat)
+		- [const jela::Font* const jela::Engine::GetCurrentFont() const](#engine-getcurrentfont)
 
 	- 8.3 [Application Icon](#application-icon)
 	- 8.4 [Resource Manager](#resource-manager)
@@ -236,6 +237,17 @@
 	- [bool jela::utils::IntersectLines(const jela::Vector2f& l1, const jela::Point2f& origin1, const jela::Vector2f& l2, const jela::Point2f& origin2)](#intersectlines-vectors)
 	- [bool jela::utils::IntersectLineSegments(const jela::Point2f& p1, const jela::Point2f& p2, const jela::Point2f& q1, const jela::Point2f& q2, float& line1Interpolation, float& line2Interpolation)](#intersectlinesegments)
 	- [jela::utils::Intersections jela::utils::IntersectRectLine(const jela::Rectf& r, const jela::Point2f& p1, const jela::Point2f& p2, std::pair\<jela::Point2f, jela::Point2f\>& intersections)](#intersectrectline)
+
+- 13.0 [Extra](#extra)
+	- [void UseSystemFramerate(bool enable)](#usesystemframerate)
+	- [void SetTitle(const tstring& newTitle)](#settitle)
+	- [void SetWindowDimensions(int width, int height, bool refreshWindowPos = true)](#setwindowdimensions)
+	- [void SetWindowScale(float scale)](#setwindowscale)
+	- [void SetFrameRate(int FPS)](#setframerate)
+	- [jela::Rectf GetWindowRect() const](#getwindowrect)
+	- [float GetWindowScale() const](#getwindowscale)
+	- [float GetDeltaTime() const](#getdeltatime)
+	- [float GetTotalTime() const](#gettotaltime)
 
 # 1.0 Setup<a id='setup'></a>
 After dowloading and unzipping the Source Code, you can open the folder with visual studio. This will create the startup CMake project.
@@ -1678,6 +1690,8 @@ ENGINE.DrawString(_T("Drawing with Font 1 using the sepcified Text Format."), je
 ENGINE.SetFont(m_Font2.pObject);
 ENGINE.DrawString(_T("Drawing with Font 2 using the same Text Format as above."), jela::Rectf{500.f,0.f,500.f,200.f});
 ```
+- ### 🌟 const jela::Font* const jela::Engine::GetCurrentFont() const<a id='engine-getcurrentfont'></a>
+Returns the currently used font for DrawString.
 
 ## 8.3 Application Icon<a id='application-icon'></a>
 In the `Resources` folder you'll find the `WindowIcon.ico` file. You can replace this by any .ico file you want. The program will look for the .icon file in the directory specified in the Icons.rc file in the `Game` folder. Keep this in mind.
