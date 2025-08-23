@@ -133,12 +133,12 @@
 
 	- 8.3 [Application Icon](#application-icon)
 	- 8.4 [Resource Manager](#resource-manager)
-		- [struct jela::ReferencePtr](#referenceptr)
+		- [struct jela::ResourcePtr](#resourceptr)
 		- [class jela::ResourceManager](#resourcemanager)
-			- [void jela::ResourceManager::GetTexture(const tstring& file, jela::ReferencePtr\<jela::Texture\>& pointerToAssignTo)](#gettexture)
+			- [void jela::ResourceManager::GetTexture(const tstring& file, jela::ResourcePtr\<jela::Texture\>& pointerToAssignTo)](#gettexture)
 			- [void jela::ResourceManager::RemoveTexture(const tstring& file)](#removetexture)
 			- [void jela::ResourceManager::RemoveAllTextures()](#removealltextures)
-			- [void jela::ResourceManager::GetFont(const tstring& fontName, jela::ReferencePtr\<jela::Font\>& pointerToAssignTo, bool fromFile = false)](#getfont)
+			- [void jela::ResourceManager::GetFont(const tstring& fontName, jela::ResourcePtr\<jela::Font\>& pointerToAssignTo, bool fromFile = false)](#getfont)
 			- [void jela::ResourceManager::RemoveFont(const tstring& fontName)](#removefont)
 			- [void jela::ResourceManager::RemoveAllFonts()](#removeallfonts)
 			- [const tstring& jela::ResourceManager::GetDataPath() const](#getdatapath)
@@ -544,7 +544,7 @@ The KeyUp function gets called once, when a key on the keyboard is released.
 > Click here for more information: [Microsoft - Keyboard Input](https://learn.microsoft.com/en-us/windows/win32/learnwin32/keyboard-input).
 
 ---
-### Controller Input
+### Controllers
 <a id='handlecontrollerinput'></a>
 - ### 🌟 void Game::HandleControllerInput()
 The HandleControllerInput function doesn't get called if [`jela::Engine::IsKeyboardActive()`](#iskeyboardactive) return `true`. If it returns `false`, HandleControllerInput gets called every frame, right before the Draw and Tick function.
@@ -1591,6 +1591,7 @@ void Game::Draw()
 > [!IMPORTANT]
 > The deepest nested Transform will be the first Transform that is applied to the Draw call that follows.
 > Here's what happens when we switch `ENGINE.Translate(40.f, 20.f);` and `ENGINE.Rotate(30.f, rectPosition);`:
+>
 > <img width="292" height="197" alt="Screenshot 2025-07-28 222443" src="https://github.com/user-attachments/assets/4e365cf4-a534-49d5-a298-e71791f78787" />
 
 
@@ -1603,6 +1604,7 @@ void Game::Draw()
 	```
 	Represents an image by parsing a file (PNG's or JPG's).
 	When using the constructor, it will look for the texture file in the program's specied Resources folder (see [`Main.cpp`](#main-cpp)) and parse it.
+	Textures should not be created in the hot code path. Use [`jela::ResourceManager::GetTexture()`](#gettexture) instead.
 	- ### 🌟 float jela::Texture::GetWidth() const<a id='texture-getwidth'></a>
 	Returns the total width (amount of pixels) of the texture.
 	- ### 🌟 float jela::Texture::GetHeight() const<a id='texture-getheight'></a>
@@ -1616,6 +1618,7 @@ void Game::Draw()
 	```
 	Represents an image by parsing a file (OTF's or TTF's).
 	Using the contructor, if `fromfile` is `false`, it will look for the specified font in the installed fonts on your device, e.g. Verdana (you can find them in the `C:\Windows\Fonts` directory). If `true`, it will look for the font file in the program's specied Resources folder (see [`Main.cpp`](#main-cpp)) and parse it.
+	Fonts should not be created in the hot code path. Use [`jela::ResourceManager::GetFont()`](#getfont) instead.
 	- ### 🌟 std::wstring jela::Texture::GetFontName() const<a id='font-getfontname'></a>
 	Returns the name of the font file as a wide-character string.
 	
@@ -1626,6 +1629,7 @@ void Game::Draw()
 	```
 	Represents the format in which a string needs the be rendered.
 	`fontSize` specifies height, in pixels, of a standards character glyph. You can specify if a string needs to be rendered bold and/or italic. You can also specify it's horizontal and vertical allignment relative to the rectangel which the string is rendered in (see [`DrawString()`](#drawstring)).
+	TextFormats should not be created in the hot code path.
 	- ### 🌟 Enum Class jela::TextFormat::Horallignment<a id='horallignment'></a>
 	Represents the horizontal allignment for the text format when drawing a string. `Left`, `Center` and `Right` will render the string respectively. `Justified` will try to spread the words accross the horizontal axis. 
 	```C++
@@ -1651,18 +1655,50 @@ void Game::Draw()
 	Returns the font size used in the text format, which is equal to the height, in pixels, of a standard character glyph.
 
 - ### 🌟 void jela::Engine::SetFont(const jela::Font* const pFont)<a id='setfont'></a>
-
+Sets the Font that will be used by [`jela::Engine::DrawString()`](#drawstring).
+Use this function in [`Game::Draw()`](#draw), right before you want to draw a string.
+For example:
+```C++
+ENGINE.SetFont(m_Font1.pObject);
+ENGINE.DrawString(_T("Drawing with Font 1."), jela::Rectf{0.f,0.f,500.f,200.f});
+// ...
+ENGINE.SetFont(m_Font2.pObject);
+ENGINE.DrawString(_T("Drawing with Font 2."), jela::Rectf{500.f,0.f,500.f,200.f});
+```
 - ### 🌟 void jela::Engine::SetTextFormat(jela::TextFormat* const pTextFormat)<a id='settextformat'></a>
+Sets the TextFormat that the that will be used by the Font used in [`jela::Engine::DrawString()`](#drawstring).
+Use this function in [`Game::Draw()`](#draw), right before you want to draw a string.
+For example:
+```C++
+ENGINE.SetTextFormat(m_pTextFormat);
 
-## 8.3 Application Icon<a id='application'></a>
+ENGINE.SetFont(m_Font1.pObject);
+ENGINE.DrawString(_T("Drawing with Font 1 using the sepcified Text Format."), jela::Rectf{0.f,0.f,500.f,200.f});
+// ...
+ENGINE.SetFont(m_Font2.pObject);
+ENGINE.DrawString(_T("Drawing with Font 2 uding the same Text Format as above."), jela::Rectf{500.f,0.f,500.f,200.f});
+```
+
+## 8.3 Application Icon<a id='application-icon'></a>
+In the `Resources` folder you'll find the `WindowIcon.ico` file. You can replace this by any .ico file you want.
+The Icon will appear like so:
+
+<img width="104" height="54" alt="Screenshot 2025-08-23 110854" src="https://github.com/user-attachments/assets/c8d9b250-0485-4b2f-8aa5-9a370bad5b9e" /> <img width="130" height="71" alt="Screenshot 2025-08-23 110948" src="https://github.com/user-attachments/assets/e25056f8-9072-4623-9528-8877fcfcb1fc" />
+
+> [!TIP]
+> To convert a PNG to an ICO file, I recommend [convertico.com](#https://convertico.com/#google_vignette). A size of 128x128 or higher should be best fit.
+
 
 ## 8.4 Resource Manager<a id='resource-manager'></a>
-- ### 🌟 struct jela::ReferencePtr<a id='referenceptr'></a>
+- ### 🌟 struct jela::ResourcePtr<a id='resourceptr'></a>
+Represents a raw pointer to the Resource obejct in the Resource Manager. If the object in the Resource Manager gets destroyed, the `pObject` pointer will be set to `nullptr`.
 - ### 🌟 class jela::ResourceManager<a id='resourcemanager'></a>
-	- ### 🌟 void jela::ResourceManager::GetTexture(const tstring& file, jela::ReferencePtr\<jela::Texture\>& pointerToAssignTo)<a id='gettexture'></a>
+	Handles all of the Textures and Fonts management and ownership.
+	- ### 🌟 void jela::ResourceManager::GetTexture(const tstring& file, jela::ResourcePtr\<jela::Texture\>& pointerToAssignTo)<a id='gettexture'></a>
+	Assigne
 	- ### 🌟 void jela::ResourceManager::RemoveTexture(const tstring& file)<a id='removetexture'></a>
 	- ### 🌟 void jela::ResourceManager::RemoveAllTextures()<a id='removealltextures'></a>
-	- ### 🌟 void jela::ResourceManager::GetFont(const tstring& fontName, jela::ReferencePtr\<jela::Font\>& pointerToAssignTo, bool fromFile = false)<a id='getfont'></a>
+	- ### 🌟 void jela::ResourceManager::GetFont(const tstring& fontName, jela::ResourcePtr\<jela::Font\>& pointerToAssignTo, bool fromFile = false)<a id='getfont'></a>
 	- ### 🌟 void jela::ResourceManager::RemoveFont(const tstring& fontName)<a id='removefont'></a>
 	- ### 🌟 void jela::ResourceManager::RemoveAllFonts()<a id='removeallfonts'></a>
 	- ### 🌟 const tstring& jela::ResourceManager::GetDataPath() const<a id='getdatapath'></a>
@@ -1889,6 +1925,7 @@ When specifying `true`, the mouse is shown as usual.
 	};
 	```
 	The value correspond to their buttons as shown on following image:
+	
 	<img width="600" height="355" alt="xbox-Controller_layout" src="https://github.com/user-attachments/assets/34b1f8ba-09cb-41db-a613-f1e40f7ac96f" />
 
 
