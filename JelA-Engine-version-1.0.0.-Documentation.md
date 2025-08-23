@@ -2355,7 +2355,7 @@ Let's change `p2` from `( 870, 420 )` to `( 870, 470 )`:
 Returns whether the line segment, made from the specified line points, intersects the perimeter of the specified rectangle twice, once or zero times. The intersection points will be passed to the `intersections` argument. An invalid intersection point is represented with `FLT_MAX` given to the x and y values.
 When the line lies parallel on one of the sides of the rectangle, `jela::utils::Intersections::None` is returned.
 
-- # 13.0 Extra<a id='extra'></a>
+# 13.0 Extra<a id='extra'></a>
 - ### 🌟 void jela::Engine::UseSystemFramerate(bool enable)<a id='usesystemframerate'></a>
 When `true` is passed, the framerate will be set to the system's framerate. If `false` is passed the program will use the by you specified framerate (given through [`jela::Engine::SetFramerate()`](#setframerate)).
 - ### 🌟 void jela::Engine::SetTitle(const tstring& newTitle)<a id='settitle'></a>
