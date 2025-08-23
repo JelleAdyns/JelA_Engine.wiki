@@ -1617,7 +1617,7 @@ void Game::Draw()
 	explicit jela::Font::Font(const tstring& fontname, bool fromFile = false);
 	```
 	Represents an image by parsing a file (OTF's or TTF's).
-	Using the contructor, if `fromfile` is `false`, it will look for the specified font in the installed fonts on your device, e.g. Verdana (you can find them in the `C:\Windows\Fonts` directory). If `true`, it will look for the font file in the program's specied Resources folder (see [`Main.cpp`](#main-cpp)) and parse it.
+	Using the contructor, if `fromfile` is `false`, it will look for the specified font in the installed fonts on your device, e.g. Verdana (you can find them in the `C:\Windows\Fonts` directory). If `true`, it will look for the font file in the program's specified Resources folder (see [`Main.cpp`](#main-cpp)) and parse it.
 	Fonts should not be created in the hot code path. Use [`jela::ResourceManager::GetFont()`](#getfont) instead.
 	- ### 🌟 std::wstring jela::Texture::GetFontName() const<a id='font-getfontname'></a>
 	Returns the name of the font file as a wide-character string.
@@ -1655,7 +1655,7 @@ void Game::Draw()
 	Returns the font size used in the text format, which is equal to the height, in pixels, of a standard character glyph.
 
 - ### 🌟 void jela::Engine::SetFont(const jela::Font* const pFont)<a id='setfont'></a>
-Sets the Font that will be used by [`jela::Engine::DrawString()`](#drawstring).
+Sets the Font that will be used by [`jela::Engine::DrawString()`](#drawstring). If the font is not set, the default font is Verdana.
 Use this function in [`Game::Draw()`](#draw), right before you want to draw a string.
 For example:
 ```C++
@@ -1676,17 +1676,18 @@ ENGINE.SetFont(m_Font1.pObject);
 ENGINE.DrawString(_T("Drawing with Font 1 using the sepcified Text Format."), jela::Rectf{0.f,0.f,500.f,200.f});
 // ...
 ENGINE.SetFont(m_Font2.pObject);
-ENGINE.DrawString(_T("Drawing with Font 2 uding the same Text Format as above."), jela::Rectf{500.f,0.f,500.f,200.f});
+ENGINE.DrawString(_T("Drawing with Font 2 using the same Text Format as above."), jela::Rectf{500.f,0.f,500.f,200.f});
 ```
 
 ## 8.3 Application Icon<a id='application-icon'></a>
-In the `Resources` folder you'll find the `WindowIcon.ico` file. You can replace this by any .ico file you want.
+In the `Resources` folder you'll find the `WindowIcon.ico` file. You can replace this by any .ico file you want. The program will look for the .icon file in the directory specified in the Icons.rc file in the `Game` folder. Keep this in mind.
 The Icon will appear like so:
 
 <img width="104" height="54" alt="Screenshot 2025-08-23 110854" src="https://github.com/user-attachments/assets/c8d9b250-0485-4b2f-8aa5-9a370bad5b9e" /> <img width="130" height="71" alt="Screenshot 2025-08-23 110948" src="https://github.com/user-attachments/assets/e25056f8-9072-4623-9528-8877fcfcb1fc" />
 
 > [!TIP]
-> To convert a PNG to an ICO file, I recommend [convertico.com](#https://convertico.com/#google_vignette). A size of 128x128 or higher should be best fit.
+> - To convert a PNG to an ICO file, I recommend [convertico.com](#https://convertico.com/). A size of 128x128 or higher should be best fit.
+> - View [1.0 Setup](#setup) and [4.0 Main.cpp](#main-cpp) for additional info on managing the .icon file.
 
 
 ## 8.4 Resource Manager<a id='resource-manager'></a>
@@ -1695,20 +1696,71 @@ Represents a raw pointer to the Resource obejct in the Resource Manager. If the 
 - ### 🌟 class jela::ResourceManager<a id='resourcemanager'></a>
 	Handles all of the Textures and Fonts management and ownership.
 	- ### 🌟 void jela::ResourceManager::GetTexture(const tstring& file, jela::ResourcePtr\<jela::Texture\>& pointerToAssignTo)<a id='gettexture'></a>
-	Assigne
+	If the Resource Manager already owns the texture (based on the file name), a pointer to the resource will be assigned to `pointerToAssignTo`. If the ResourceManager did not own the texture yet, it will create it and a pointer to the new resource will be assigned to `pointerToAssignTo`.
+	```C++
+	#include "Engine.h"
+	class A final
+	{
+	public:
+		A(const tstring& filename)
+		{
+			ENGINE.ResourceMngr()->GetTexture(filename, m_pTexture);
+		}
+		void Draw() const
+		{
+			if(m_pTexture.pobject) ENGINE.DrawTexture(m_pTexture.pObject, 50, 0);
+		}
+	private:
+		jela::ResourcePtr<jela::Texture> m_pTexture{};
+	};
+	```
 	- ### 🌟 void jela::ResourceManager::RemoveTexture(const tstring& file)<a id='removetexture'></a>
+	Removes and destroys a Texture object from the Resource Manager based on the file name.
 	- ### 🌟 void jela::ResourceManager::RemoveAllTextures()<a id='removealltextures'></a>
+	Removes and destroys all Texture objects from the Resource Manager.
 	- ### 🌟 void jela::ResourceManager::GetFont(const tstring& fontName, jela::ResourcePtr\<jela::Font\>& pointerToAssignTo, bool fromFile = false)<a id='getfont'></a>
+	If the Resource Manager already owns the Font (based on the font name), a pointer to the resource will be assigned to `pointerToAssignTo`. If the ResourceManager did not own the font yet, it will create it and a pointer to the new resource will be assigned to `pointerToAssignTo`.
+	If `fromfile` is `false`, it will look for the specified font in the installed fonts on your device, e.g. Verdana (you can find them in the `C:\Windows\Fonts` directory). If `true`, it will look for the font file in the program's specified Resources folder (see [`Main.cpp`](#main-cpp)) and parse it.
+	```C++
+	#include "Engine.h"
+	class A final
+	{
+	public:
+		A()
+		{
+			ENGINE.ResourceMngr()->GetFont(_T("Verdana"), m_pFont, false);
+		}
+		void Draw() const
+		{
+			if(m_pFont.pobject) ENGINE.SetFont(m_pFont.pObject);
+			ENGINE.DrawString(_T("Drawing."), jela::Rectf{0, 0, 500, 200});
+		}
+	private:
+		jela::ResourcePtr<jela::Font> m_pFont{};
+	};
+	```
 	- ### 🌟 void jela::ResourceManager::RemoveFont(const tstring& fontName)<a id='removefont'></a>
+	Removes and destroys a Font object from the Resource Manager based on the font name.
 	- ### 🌟 void jela::ResourceManager::RemoveAllFonts()<a id='removeallfonts'></a>
+	Removes and destroys all Font objects from the Resource Manager.
 	- ### 🌟 const tstring& jela::ResourceManager::GetDataPath() const<a id='getdatapath'></a>
+	Returns the relative path to the directory the Resource Manager refers to for all its resources.
 	- ### 🌟 const jela::Font* const jela::ResourceManager::GetCurrentFont() const<a id='getcurrentfont'></a>
+	Returns the current font in use.
 	- ### 🌟 const jela::TextFormat* const jela::ResourceManager::GetCurrentTextFormat() const<a id='getcurrenttextformat'></a>
+	Returns the current text format in use.
 	- ### 🌟 void jela::ResourceManager::SetDataPath(const tstring& newPath)<a id='setdatapath'></a>
+	Sets the relative path to the directory the Resource Manager refers to for all its resources.
 	- ### 🌟 void jela::ResourceManager::SetCurrentFont(const jela::Font* const pFont)<a id='setcurrentfont'></a>
+	Does exactly what [`jela::Engine::SetFont()`](#setfont) does. Use jela::Engine::SetFont() instead.
 	- ### 🌟 void jela::ResourceManager::SetCurrentTextFormat(jela::TextFormat* const pTextFormat)<a id='setcurrenttextformat'></a>
+	Does exactly what [`jela::Engine::SetTextFormat()`](#settextformat) does. Use jela::Engine::SetTextFormat() instead.
 
 - ### 🌟 jela::Engine::ResourceMngr()<a id='resourcemngr'></a>
+Returns the Resource Manager used by the Engine. Use this to acces Resource functionality.
+```C++
+ENGINE.ResourceMngr()->GetFont(_T("Verdana"), m_pFont, false);
+```
 
 # 9.0 Audio<a id='audio'></a>
 ## 9.1 Audio Locator<a id='audio-locator'></a>
