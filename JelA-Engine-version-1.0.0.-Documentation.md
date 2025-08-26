@@ -249,6 +249,8 @@
 	- [float jela::Engine::GetDeltaTime() const](#getdeltatime)
 	- [float jela::Engine::GetTotalTime() const](#gettotaltime)
 
+- 14.0 [Known Issues](#known-issues)
+
 # 1.0 Setup<a id='setup'></a>
 After dowloading and unzipping the Source Code, you can open the folder with visual studio. This will create the startup CMake project.
 Here is it's structure:
@@ -2389,3 +2391,8 @@ Returns the time between the current frame and the previous frame. Use this to c
 
 - ### 🌟 float jela::Engine::GetTotalTime() const<a id='gettotaltime'></a>
 Returns the total time since the start from the update loop.
+
+# 14.0 Known Issues<a id='known-issues'></a>
+- If you want to access the Master Volume of the Audio Service, it requires a file being added to the service. If no file was added, the program crashes since no Volume object has been created. Will be fixed in future versions.
+
+- When an Audio Service has been registered, Visual Leak Detector might report 3 'memory leaks' (18, 138 and 112 bytes). These are allocated in the MMDevAPI. You can ignore these for now, since it have no impact on your development process. If you're experienced with the Windows Media Foundation and you know what causes the issue, don't hesitate to contact me. 
