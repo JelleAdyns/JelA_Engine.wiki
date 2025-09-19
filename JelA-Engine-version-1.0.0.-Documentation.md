@@ -2198,6 +2198,73 @@ Hud destructor end (HUD class).
 Pick Up (Player class).
 Player destroyed (Player class).
 ```
+> [!WARNING]
+> Subjects store pointers to the registered Observers. When the Observers end up being stored in a container that dynamically resizes, the pointers to the Observers can become invalid.
+> There are 2 things you can do if you really want Observers stored in a container:
+> 1. Store the Observers as ```std::unique_ptr```'s in the container and let the Subject receive the pointer to the Observer object.
+> ```C++
+> std::vector<std::unique_ptr<ImplementedObserver>> m_pObservers{};
+> jela::Subject<> m_Subject{};
+> //...
+> m_pObservers.emplace_back(std::make_unique<ImplementedObserver>());
+> m_Subject.AddObserver(m_pObservers.back().get());
+> ```
+>
+> 2. Implement the rule of 5 (move/copy constructors and operators) that updates the Subject.
+> ```C++
+> // For Example:
+> class ImplementedObserver: public Observer<>
+> {
+> public:
+>	ImplementedObserver() : Observer<>{} {};
+>	virtual ~ImplementedObserver()
+>	{
+>		for (auto& pSubject : m_pVecSubjects)
+>			if(pSubject) pSubject->RemoveObserver(this);
+>	}
+>
+>	ImplementedObserver(const ImplementedObserver& other)
+>		: m_pVecSubjects{ other.m_pVecSubjects }
+>	{
+>		for (auto& pSubject : m_pVecSubjects)
+>			if (pSubject) pSubject->AddObserver(this);
+>	}
+>	ImplementedObserver(ImplementedObserver&& other) noexcept
+>		: m_pVecSubjects{ std::move(other.m_pVecSubjects)}
+>	{
+>		for (auto& pSubject : m_pVecSubjects)
+>		{
+>			if (pSubject)
+>			{
+>				pSubject->RemoveObserver(&other);
+>				pSubject->AddObserver(this);
+>			}
+>		}
+>	}
+>	ImplementedObserver& operator= (const ImplementedObserver& other)
+>	{
+>		m_pVecSubjects = other.m_pVecSubjects;
+>		for (auto& pSubject : m_pVecSubjects)
+>			if (pSubject) pSubject->AddObserver(this);
+>	}
+>	ImplementedObserver& operator= (ImplementedObserver&& other) noexcept
+>	{
+>		m_pVecSubjects = std::move(other.m_pVecSubjects);
+>		for (auto& pSubject : m_pVecSubjects)
+>		{
+>			if (pSubject)
+>			{
+>				pSubject->RemoveObserver(&other);
+>				pSubject->AddObserver(this);
+>			}
+>		}
+>	}
+>
+> private:
+>	std::vector<Subject<Args...>*> m_pVecSubjects{};
+> };
+> ```
+
 # 12.0 Utils<a id='utils'></a>
 
 - ### 🌟 enum class jela::utils::Intersections<a id='Intersections'></a>
