@@ -6,30 +6,32 @@
 - 4.0 [Deprecated Features](#deprecated-features)
 
 # 1.0 Bug Fixes<a id='bug-fixes'></a>
-## Resources
-### 🌟 Setup
-- The `Resources` folder now gets copied to the location of the .exe file independant of the work environment. (Tested in Visual Studio 2022 and CLion)
-### 🌟 jela::ResourcePtr
-- `jela::ResourcePtr`s can now be stored inside a container without losing their references when the container resizes.
-
 ## Observers
 ### 🌟 jela::Observer
 - `jela::Observer` now implements a default rule of 5, meaning the Observer can be moved and copied.
 ### 🌟 jela::Subject
 - `jela::Subject` now implements a default rule of 5, meaning the Subject can be moved and copied.
 
+## Resources
+### 🌟 Setup
+- The `Resources` folder now gets copied to the location of the .exe file independant of the work environment. (Tested in Visual Studio 2022 and CLion)
+### 🌟 jela::ResourcePtr
+- `jela::ResourcePtr` objects can now be stored inside a container without losing their references when the container resizes.
+
+
 # 2.0 Improvements<a id='improvements'></a>
 ## Audio
 ### 🌟 jela::LogAudio
 - `jela::LogAudio` now formats info using the `std::format` library.
-## Resources
-### 🌟 jela::ResourceManager
-- Storing Resources now uses much less memory.
 
 ## Observers
 ### 🌟 void jela::Subject::AddObserver(jela::Observer<Args... >* pObserver)
 - Now just prints a message when Observer was already found instead of throwing an exception.
 - Now uses `emplace_back()` instead of `push_back()`.
+
+## Resources
+### 🌟 jela::ResourceManager
+- Storing Resources now uses much less memory.
 
 # 3.0 Added Features<a id='added-features'></a>
 ## Audio
