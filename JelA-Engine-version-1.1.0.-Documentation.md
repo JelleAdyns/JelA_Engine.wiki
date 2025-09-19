@@ -5,7 +5,7 @@
 		- [jela::Subject](#bug-observers-subject)
 	- [Resources](#bug-resources)
 		- [setup](#bug-resources-setup)
-		- [jela::Subject](#bug-resources-subject)
+		- [jela::ResourcePtr](#bug-resources-resourceptr)
 - 2.0 [Improvements](#improvements)
 	- [Audio](#imp-audio)
 		- [jela::LogAudio](#imp-audio-logaudio)
@@ -16,15 +16,15 @@
 
 # 1.0 Bug Fixes<a id='bug-fixes'></a>
 ## Observers<a id='bug-observers'></a>
-### 🌟 jela::Observer<a id='bug-observers--observer'></a>
+### 🌟 jela::Observer<a id='bug-observers-observer'></a>
 - `jela::Observer` now implements a default rule of 5, meaning the Observer can be moved and copied.
-### 🌟 jela::Subject<a id='bug-observers--subject'></a>
+### 🌟 jela::Subject<a id='bug-observers-subject'></a>
 - `jela::Subject` now implements a default rule of 5, meaning the Subject can be moved and copied.
 
 ## Resources<a id='bug-resources'></a>
 ### 🌟 Setup<a id='bug-resources-setup'></a>
 - The `Resources` folder now gets copied to the location of the .exe file independant of the work environment. (Tested in Visual Studio 2022 and CLion)
-### 🌟 jela::ResourcePtr<a id='bug-resources-subject'></a>
+### 🌟 jela::ResourcePtr<a id='bug-resources-resourceptr'></a>
 - `jela::ResourcePtr` objects can now be stored inside a container without losing their references when the container resizes.
 
 
