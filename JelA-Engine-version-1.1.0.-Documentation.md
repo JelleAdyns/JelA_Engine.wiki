@@ -15,6 +15,10 @@
 		- [jela::ResourceManager](#imp-resources-resourcemanager)
 - 3.0 [Added Features](#added-features)
 	- [Audio](#add-audio)
+		- [jela::SoundInstanceID](#add-audio-soundinstanceid)
+			- [std::optional<uint8_t> jela::SoundInstanceID::GetID() const](#add-audio-getid)
+			- [void jela::SoundInstanceID::Init(uint8_t index)](#add-audio-init)
+			- [void jela::SoundInstanceID::SaveSubject(jela::Subject<uint8_t, std::vector<jela::SoundInstanceID*>&>* pSubject)](#add-audio-savesubject)
 		- [jela::XAudio](#add-audio-xaudio)
 			- [void jela::XAudio::AddSound(const tstring& filename, jela::SoundID id)](#add-audio-addsound)
 			- [void jela::XAudio::RemoveSound(jela::SoundID id)](#add-audio-removesound)
@@ -72,6 +76,16 @@
 
 # 3.0 Added Features<a id='added-features'></a>
 ## Audio<a id='add-audio'></a>
+- ### 🌟 jela::SoundInstanceID <a id='add-audio-soundinstanceid'></a>
+	Represents an ID refering to a specific audio channel to be able to stop or pause a specific instance of a playing sound. Meant specifically for internal use. Implements the Observer interface. See [`jela::PlaySoundInstance()`](#add-audio-playsoundinstance) to learn how to use a `jela::SoundInstanceID` object.
+	- ### 🌟 std::optional<uint8_t> jela::SoundInstanceID::GetID() const<a id='add-audio-getid'></a>
+	Returns a copy of the current ID the object represents. Will be `std::nullopt` if the sound that the ID was referring has stopped.
+	- ### 🌟 void jela::SoundInstanceID::Init(uint8_t index)<a id='add-audio-init'></a>
+	INTERNAL USE ONLY.
+	Sets the ID if no ID was present. Is used for when you start playing a sound on a new channel internally.
+	- ### 🌟 void jela::SoundInstanceID::SaveSubject(jela::Subject<uint8_t, std::vector<jela::SoundInstanceID*>&>* pSubject)<a id='add-audio-savesubject'></a>
+	INTERNAL USE ONLY.
+	Saves a pointer to the Subject that updates the SoundInstanceID Observer internally, to handle internal references.
 - ### 🌟 jela::XAudio <a id='add-audio-xaudio'></a>
 	`jela::XAudio` is a new Audio Service that uses XAudio2. To use this service, you need to register it to the `jela::AudioLocator`:
 	```C++
