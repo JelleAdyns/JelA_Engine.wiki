@@ -57,7 +57,7 @@
 - ### 🌟 Setup<a id='bug-resources-setup'></a>
 	- The `Resources` folder now gets copied to the location of the .exe file independant of the work environment. (Tested in Visual Studio 2022 and CLion)
 - ### 🌟 jela::ResourcePtr<a id='bug-resources-resourceptr'></a>
-	- `jela::ResourcePtr` objects can now be stored inside a container without losing their references when the container resizes.
+	- `jela::ResourcePtr` objects can now be stored inside a container without losing their references when the container resizes. Implements the Observer interface.
 
 
 # 2.0 Improvements<a id='improvements'></a>
