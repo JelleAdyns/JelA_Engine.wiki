@@ -2243,12 +2243,18 @@ Player destroyed (Player class).
 >	}
 >	ImplementedObserver& operator= (const ImplementedObserver& other)
 >	{
+>		for (auto& pSubject : m_pVecSubjects)
+>			if (pSubject) pSubject->RemoveObserver(this);
+>
 >		m_pVecSubjects = other.m_pVecSubjects;
 >		for (auto& pSubject : m_pVecSubjects)
 >			if (pSubject) pSubject->AddObserver(this);
 >	}
 >	ImplementedObserver& operator= (ImplementedObserver&& other) noexcept
 >	{
+>		for (auto& pSubject : m_pVecSubjects)
+>			if (pSubject) pSubject->RemoveObserver(this);
+>
 >		m_pVecSubjects = std::move(other.m_pVecSubjects);
 >		for (auto& pSubject : m_pVecSubjects)
 >		{
