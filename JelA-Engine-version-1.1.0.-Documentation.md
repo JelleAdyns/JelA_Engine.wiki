@@ -9,7 +9,6 @@
 - 2.0 [Improvements](#improvements)
 	- [Audio](#imp-audio)
 		- [jela::LogAudio](#imp-audio-logaudio)
-		- [jela::XAudio](#imp-audio-xaudio)
 	- [Observers](#imp-observers)
 		- [void jela::Subject::AddObserver(jela::Observer<Args... >* pObserver)](#imp-observers-addobserver)
 	- [Resources](#imp-resources)
@@ -65,8 +64,6 @@
 ## Audio<a id='imp-audio'></a>
 - ### 🌟 jela::LogAudio<a id='imp-audio-logaudio'></a>
 	- `jela::LogAudio` now formats info using the `std::format` library.
-- ### 🌟 jela::XAudio<a id='imp-audio-xaudio'></a>
-	- When adding an audio file, suitable exceptions will be thrown and handled when something is wrong with the file.
 
 ## Observers<a id='imp-observers'></a>
 - ### 🌟 void jela::Subject::AddObserver(jela::Observer<Args... >* pObserver)<a id='imp-observers-addobserver'></a>
@@ -96,7 +93,8 @@
 	jela::AudioLocator::RegisterAudioService(std::make_unique<jela::XAudio>());
 	```
 	- ### 🌟 void jela::XAudio::AddSound(const tstring& filename, jela::SoundID id)<a id='add-audio-addsound'></a>
-		Binds the specified sound file to the speciefied ID and adds the loaded sound to the Service.
+		Binds the specified sound file to the specified ID and adds the loaded sound to the Service. When adding an audio file, suitable exceptions will be thrown and handled when something is wrong with the file.
+
 	- ### 🌟 void jela::XAudio::RemoveSound(jela::SoundID id)<a id='add-audio-removesound'></a>
 		Removes the loaded sound that was bound to the specified ID.
 	- ### 🌟 void jela::XAudio::PlaySoundClip(jela::SoundID id, bool repeat, uint8_t volume = 100, float frequency = 1.f) const<a id='add-audio-playsoundclip'></a>
