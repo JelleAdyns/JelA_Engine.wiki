@@ -252,7 +252,7 @@
 - 14.0 [Known Issues](#known-issues)
 
 # 1.0 Setup<a id='setup'></a>
-After dowloading and unzipping the Source Code, you can open the folder with visual studio. This will create the startup CMake project.
+After dowloading and unzipping the Source Code, you can open the folder with your favorite text editor. This will create the startup CMake project.
 Here is it's structure:
 
 ``` 
