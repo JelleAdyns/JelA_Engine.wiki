@@ -159,7 +159,7 @@
 # 4.0 Deprecated Features<a id='deprecated-features'></a>
 - Consider the `jela::Audio` Service deprecated. It will still be available for backwards compatibility and for .mp3 playback. `jela::Audio` has been superseded by `jela::XAudio`.
 > [!TIP]
-> If you want to upgrade from `1.0.0` to `1.1.0` and don't want to use the deprected Audio Service, you can simply replace it by the `jela::XAudio` Service:
+> If you want to upgrade from `1.0.0` to `1.1.0` and don't want to use the deprecated Audio Service, you can simply replace it by the `jela::XAudio` Service:
 > ```C++
 > // Old
 > jela::AudioLocator::RegisterAudioService(std::make_unique<jela::Audio>());
