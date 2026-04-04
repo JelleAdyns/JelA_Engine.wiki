@@ -586,7 +586,7 @@ void Game::MouseDown(jela::MouseButtons buttonDownThisFrame, float x, float y, j
 		OutputDebugString(_T("Function called when Left was pressed. Right was down when this happened.\n"));
 }
 ```
-For a full explanation on how to use Mouse features, refer to [Keyboard and Mouse Input](#keyboard-and-mouses-input).
+For a full explanation on how to use Mouse features, refer to [Keyboard and Mouse Input](#keyboard-and-mouse-input).
 <a id='mouseup'></a>
 - ### 🌟 void Game::MouseUp(jela::MouseButtons buttonDownThisFrame, float x, float y, jela::MouseButtons allDownButtons)
 The MouseUp function is called once when the left, right or middle button is released. It passes the current x- and y-coordinates of the cursor originating from the game's origin. The `allDownbuttons` argument contains all the extra buttons that were down upon call.
@@ -597,7 +597,7 @@ void Game::MouseUp(jela::MouseButtons buttonDownThisFrame, float x, float y, jel
 		OutputDebugString(_T("Function called when Left was released. Right was down when this happened.\n"));
 }
 ```
-For a full explanation on how to use Mouse features, refer to [Keyboard and Mouse Input](#keyboard-and-mouses-input).
+For a full explanation on how to use Mouse features, refer to [Keyboard and Mouse Input](#keyboard-and-mouse-input).
 <a id='mousedoubleclick'></a>
 - ### 🌟 void Game::MouseDoubleClick(jela::MouseButtons buttonDownThisFrame, float x, float y, jela::MouseButtons allDownButtons)
 The MouseDoubleClick function is called once when the left, right or middle button finished a double-click sequence. It passes the current x- and y-coordinates of the cursor originating from the game's origin. The `allDownbuttons` argument contains all the extra buttons that were down upon call.
@@ -608,7 +608,7 @@ void Game::MouseDoubleClick(jela::MouseButtons buttonDownThisFrame, float x, flo
 		OutputDebugString(_T("Function called when a double-click with the Left button occurred. Right was down when this happened.\n"));
 }
 ```
-For a full explanation on how to use Mouse features, refer to [Keyboard and Mouse Input](#keyboard-and-mouses-input).
+For a full explanation on how to use Mouse features, refer to [Keyboard and Mouse Input](#keyboard-and-mouse-input).
 <a id='mousemove'></a>
 - ### 🌟 void Game::MouseMove(float x, float y, jela::MouseButtons allDownButtons)
 The MouseMove function is called every time the mouse moves over the window. It passes the current x- and y-coordinates of the cursor originating from the game's origin. The `allDownbuttons` argument contains all the extra buttons that were down upon call.
@@ -620,7 +620,7 @@ void Game::MouseMove(float x, float y, jela::MouseButtons allDownButtons)
 }
 ```
 
-For a full explanation on how to use Mouse features, refer to [Keyboard and Mouse Input](#keyboard-and-mouses-input).
+For a full explanation on how to use Mouse features, refer to [Keyboard and Mouse Input](#keyboard-and-mouse-input).
 <a id='mousewheelturn'></a>
 - ### 🌟 void Game::MouseWheelTurn(float x, float y, int turnDistance, jela::MouseButtons allDownButtons)
 The MouseWheelTurn function is called every time the mouse wheel turns when the cursor is located in the game window. It passes the current x- and y-coordinates of the cursor originating from the game's origin. It also passes the turndistance of the wheel indicating how much the wheel has turned and in which direction. The `allDownbuttons` argument contains all the extra buttons that were down upon call.
@@ -632,7 +632,7 @@ void Game::MouseWheelTurn(float x, float y, int turnDistance, jela::MouseButtons
 }
 ```
 View [Microsoft - MouseWheelTurn](https://learn.microsoft.com/en-us/windows/win32/inputdev/wm-mousewheel) for more info on turndistance.
-For a full explanation on how to use Mouse features, refer to [Keyboard and Mouse Input](#keyboard-and-mouses-input).
+For a full explanation on how to use Mouse features, refer to [Keyboard and Mouse Input](#keyboard-and-mouse-input).
 
 
 > [!NOTE]
